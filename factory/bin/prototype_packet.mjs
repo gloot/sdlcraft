@@ -455,12 +455,8 @@ function pageFrame(client, page, inner, region, skins) {
     const links = ['<link rel="stylesheet" href="mall.css">'].concat((region.codes || []).map((code) => '<link rel="stylesheet" href="' + code + '.css">'))
     return '<!DOCTYPE html>\n<html lang="zh-CN" data-client="pc" data-region="' + region.current + '" data-nav="replace">\n<head>\n  <meta charset="utf-8">\n  <title>' + page.name + '</title>\n  <script src="tailwindcss.3.4.17.js"></script>\n  ' + links.join("\n  ") + '\n</head>\n<body>\n  <div data-shell="mall">\n    <header class="mall-header" data-part="header"><div class="mall-wrap"><form class="mall-search" data-part="search" data-ui="query"><input class="w-200"><button class="mall-btn" type="button" data-action="filter">查询</button></form></div></header>\n    <div class="mall-wrap" data-shell="content">\n      <section class="page" data-ui="page" data-fr="' + fr + '">\n' + inner + '\n      </section>\n    </div>\n    <footer class="mall-footer" data-part="footer"></footer>\n  </div>\n</body>\n</html>\n'
   }
-<<<<<<< HEAD
   const skin = skins[0]
   if (!skin) throw new Error("prototype skin missing: " + client)
-=======
-  const skin = skins[0] || "material.css"
->>>>>>> origin/main
   return '<!DOCTYPE html>\n<html lang="zh-CN" data-client="' + client + '" data-region="' + region.current + '" data-nav="replace">\n<head>\n  <meta charset="utf-8">\n  <title>' + page.name + '</title>\n  <link rel="stylesheet" href="' + skin + '">\n  ' + (region.codes || []).map((code) => '<link rel="stylesheet" href="' + code + '.css">').join("\n  ") + '\n</head>\n<body>\n  <div class="phone">\n    <div class="stage">\n      <section class="page" data-ui="page" data-fr="' + fr + '">\n' + inner + '\n      </section>\n    </div>\n  </div>\n</body>\n</html>\n'
 }
 
@@ -763,13 +759,9 @@ function packetText(page, excerpt, fields, dicts, apis, pageBody) {
 }
 
 function copyTree(src, dest, accept) {
-<<<<<<< HEAD
   if (!existsSync(src)) {
     throw new Error("prototype resource missing: " + src)
   }
-=======
-  if (!existsSync(src)) return
->>>>>>> origin/main
   mkdirSync(dest, { recursive: true })
   for (const name of readdirSync(src)) {
     if (!accept(name)) continue
@@ -777,7 +769,6 @@ function copyTree(src, dest, accept) {
   }
 }
 
-<<<<<<< HEAD
 function clientSkins(industryText, client, clientDir) {
   const block = String(industryText || "").match(new RegExp("^  " + client + ":\\s*\\n((?:    - .+\\n?)+)", "m"))
   if (block) {
@@ -787,8 +778,6 @@ function clientSkins(industryText, client, clientDir) {
   return readdirSync(clientDir).filter((name) => name.endsWith(".css") && !/^(eu|sea|me|ea)\.css$/.test(name))
 }
 
-=======
->>>>>>> origin/main
 function shellHtml(template, first, regions) {
   let html = template.replace(/const first = \{[^}]*\}/, 'const first = { admin: "' + (first.admin || "") + '", pc: "' + (first.pc || "") + '", app: "' + (first.app || "") + '", h5: "' + (first.h5 || "") + '" }')
   if (regions.length > 1) {
@@ -847,13 +836,10 @@ export function buildPrototype(projectRoot, trackName) {
   const pagesText = readText(join(track, "requirements", "pages.md"))
   const industryCode = (modules.match(/^- industry:\s*(\S+)/m) || [])[1] || "shop"
   const industryPath = join(factoryRoot, "factory", "templates", "prototype", industryCode, "industry.yaml")
-<<<<<<< HEAD
   if (!existsSync(industryPath)) {
     throw new Error("prototype resource missing: " + industryPath)
   }
   const industryText = readText(industryPath)
-=======
->>>>>>> origin/main
   const selected = linesOf(modules, "id")
   const writtenRegions = linesOf(modules, "region")
   const titles = new Map(dataRows(checklist, "## 组成").map((row) => [row[0], row[2] || row[0]]))
@@ -868,14 +854,10 @@ export function buildPrototype(projectRoot, trackName) {
   }
   const current = codes.includes("eu") ? "eu" : (codes[0] || "eu")
   const region = { codes, current }
-<<<<<<< HEAD
   const skins = {
     app: clientSkins(industryText, "app", join(factoryRoot, "factory", "templates", "prototype", industryCode, "app")),
     h5: clientSkins(industryText, "h5", join(factoryRoot, "factory", "templates", "prototype", industryCode, "h5")),
   }
-=======
-  const skins = { app: ["material.css"], h5: ["miniprogram.css"] }
->>>>>>> origin/main
   const pages = []
   for (const cells of dataRows(spec, "## 页面总览")) {
     const client = asClient(cells[0] || "")

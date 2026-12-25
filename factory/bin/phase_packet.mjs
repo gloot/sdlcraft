@@ -148,7 +148,6 @@ function frId(row) {
   return row.find((cell) => /^FR-\d+$/.test(cell)) || ""
 }
 
-<<<<<<< HEAD
 function acceptanceSlice(spec, stories, ids) {
   const wanted = new Set(ids)
   const rows = []
@@ -177,8 +176,6 @@ function acceptanceSlice(spec, stories, ids) {
   return rows.length ? table(["编号", "验收"], rows) : "无"
 }
 
-=======
->>>>>>> origin/main
 function pagesOf(spec, discovery) {
   const fromSpec = dataTable(spec, "页面总览")
   if (fromSpec.data.length) return fromSpec
@@ -315,7 +312,6 @@ function meta(rows) {
   return table(["事项", "内容"], rows)
 }
 
-<<<<<<< HEAD
 function projectKind(dir) {
   const text = readText(join(dir, "state", "project.md"))
   return ((text.match(/判定:\s*(\S+)/) || [])[1] || "").trim()
@@ -326,8 +322,6 @@ function existingSlice(dir, name) {
   return text || "无"
 }
 
-=======
->>>>>>> origin/main
 function discoveryPacket(dir) {
   const raw = readText(join(dir, "requirements", "raw-requirement.md"))
   const clar = readText(join(dir, "requirements", "clarification.md"))
@@ -350,10 +344,7 @@ function discoveryPacket(dir) {
       "",
       raw.trim() || "无",
       "",
-<<<<<<< HEAD
       ...(projectKind(dir) === "其他栈" ? ["## 已有能力", "", existingSlice(dir, "capabilities.md"), "", "## 已有结构", "", existingSlice(dir, "structure.md"), ""] : []),
-=======
->>>>>>> origin/main
     ].join("\n")
   }
   const pending = unanswered(clar)
@@ -387,10 +378,7 @@ function discoveryPacket(dir) {
       "",
       section(discovery, "当前枝") || "无",
       "",
-<<<<<<< HEAD
       ...(projectKind(dir) === "其他栈" ? ["## 已有能力", "", existingSlice(dir, "capabilities.md"), "", "## 已有结构", "", existingSlice(dir, "structure.md"), ""] : []),
-=======
->>>>>>> origin/main
     ].join("\n")
   }
   const kept = substantial(spec) ? withoutSections(discovery, duplicatedDraft.filter((heading) => section(spec, heading))) : discovery
@@ -431,10 +419,7 @@ function discoveryPacket(dir) {
     "",
     substantial(spec) ? spec.trim() : "无",
     "",
-<<<<<<< HEAD
     ...(projectKind(dir) === "其他栈" ? ["## 已有能力", "", existingSlice(dir, "capabilities.md"), "", "## 已有结构", "", existingSlice(dir, "structure.md"), ""] : []),
-=======
->>>>>>> origin/main
   ].join("\n")
 }
 
@@ -515,15 +500,12 @@ function clearOldDesignUnits(dir) {
   rmSync(join(packet, "shared.md"), { force: true })
 }
 
-<<<<<<< HEAD
 function otherDesignSlice(dir, names) {
   if (projectKind(dir) !== "其他栈") return []
   const titles = { "stack.md": "已有栈", "structure.md": "已有结构", "data-model.md": "已有模型", "openapi.yaml": "已有接口", "capabilities.md": "已有能力" }
   return names.flatMap((name) => ["## " + (titles[name] || name), "", existingSlice(dir, name), ""])
 }
 
-=======
->>>>>>> origin/main
 function designPackets(dir) {
   clearOldDesignUnits(dir)
   const clar = readText(join(dir, "requirements", "clarification.md"))
@@ -591,10 +573,7 @@ function designPackets(dir) {
         "",
         pageSpec(dir),
         "",
-<<<<<<< HEAD
         ...otherDesignSlice(dir, ["stack.md", "structure.md", "data-model.md"]),
-=======
->>>>>>> origin/main
       ].join("\n"),
     },
     {
@@ -645,10 +624,7 @@ function designPackets(dir) {
         "",
         pageSpec(dir),
         "",
-<<<<<<< HEAD
         ...otherDesignSlice(dir, ["stack.md", "structure.md"]),
-=======
->>>>>>> origin/main
       ].join("\n"),
     },
     {
@@ -715,10 +691,7 @@ function designPackets(dir) {
         "",
         storyHeads(stories),
         "",
-<<<<<<< HEAD
         ...otherDesignSlice(dir, ["stack.md", "structure.md", "openapi.yaml", "capabilities.md"]),
-=======
->>>>>>> origin/main
       ].join("\n"),
     },
   ]
@@ -757,7 +730,6 @@ function packageGroups(discovery, modulesText) {
   const groups = new Map()
   const rows = [...markdownRows(section(discovery, "模块分组")), ...markdownRows(section(modulesText, "包名"))]
   for (const row of rows) {
-<<<<<<< HEAD
     const first = row[0] || ""
     if (!first || first === "模块" || first === "事项") continue
     const pack = row.find((cell) => /\.modules\.[A-Za-z0-9_]+/.test(cell || ""))
@@ -766,12 +738,6 @@ function packageGroups(discovery, modulesText) {
     const moduleMatch = pack.match(/\.modules\.([A-Za-z0-9_]+)/)
     const code = moduleMatch ? moduleMatch[1] : (pack.split(/[\\/]/).filter(Boolean).pop() || first).replace(/[^\w\u4e00-\u9fff-]+/g, "-")
     const name = row.find((cell) => cell && cell !== pack && !/FR-\d+/.test(cell) && cell !== "模块" && cell !== "事项") || code
-=======
-    const pack = row.find((cell) => /\.modules\.[A-Za-z0-9_]+/.test(cell || ""))
-    if (!pack) continue
-    const code = pack.match(/\.modules\.([A-Za-z0-9_]+)/)[1]
-    const name = row.find((cell) => cell && !/\.modules\./.test(cell) && !/FR-\d+/.test(cell) && cell !== "模块" && cell !== "事项") || code
->>>>>>> origin/main
     const prev = groups.get(code) || { code, pack, name, frs: [] }
     prev.frs.push(...(row.join(" ").match(/FR-\d+/g) || []))
     groups.set(code, prev)
@@ -783,10 +749,7 @@ function taskPackets(dir) {
   const checklist = readText(join(dir, "requirements", "checklist.md"))
   const discovery = readText(join(dir, "requirements", "discovery.md"))
   const spec = readText(join(dir, "requirements", "requirement-spec.md"))
-<<<<<<< HEAD
   const stories = readText(join(dir, "requirements", "user-stories.md"))
-=======
->>>>>>> origin/main
   const openapi = readText(join(dir, "design", "openapi.yaml"))
   const coverageText = readText(join(dir, "design", "coverage.md"))
   const database = readText(join(dir, "design", "database.md"))
@@ -884,13 +847,10 @@ function taskPackets(dir) {
         "",
         table(points.header, bucket.rows),
         "",
-<<<<<<< HEAD
         "## 验收",
         "",
         acceptanceSlice(spec, stories, bucket.ids),
         "",
-=======
->>>>>>> origin/main
         "## 页面总览",
         "",
         table(pages.header, bucket.pages),
@@ -996,19 +956,12 @@ function reviewPacket(dir) {
           return [name, line]
         })
     : []
-<<<<<<< HEAD
   const journey = (readText(join(dir, "tasks", "journey.md")).match(/^result:\s*(\S+)\s*$/m) || [])[1] || "无"
-=======
->>>>>>> origin/main
   return [
     "# 审查材料",
     "",
     meta([
-<<<<<<< HEAD
       ["依据", "任务索引、覆盖表、功能编号、实现包材料里的落点、接口和页面说明、测试结论一行、主线结论一行、详设依赖产物"],
-=======
-      ["依据", "任务索引、覆盖表、功能编号、实现包材料里的落点、接口和页面说明、测试结论一行、详设依赖产物"],
->>>>>>> origin/main
       ["不读", "未列入依赖产物的规格叙述、每份测试证据全文、原话"],
     ]),
     "",
@@ -1040,13 +993,10 @@ function reviewPacket(dir) {
     "",
     table(["文件", "结论"], results),
     "",
-<<<<<<< HEAD
     "## 主线",
     "",
     table(["文件", "结论"], [["journey.md", journey]]),
     "",
-=======
->>>>>>> origin/main
     "## 依赖产物",
     "",
     table(["详设", "路径"], dependencyRows(tasksDir)),

@@ -10,11 +10,8 @@ STOP-IF: 任务索引仍有 pending、in_progress、blocked，或 code-review �
 | --- | --- | --- |
 | 角色 | 始终 | 代码审查。派出 `code-reviewer`。 |
 | 每份 `test_result_T*.md` 都是 `result: PASS` | 始终 | 继续。 |
-<<<<<<< HEAD
 | `tasks/journey.md` 的 `result` 是 `PASS` | 始终 | 继续。 |
 | `tasks/journey.md` 不存在，或不是 `PASS` | 始终 | 停下。不进入审查 |
-=======
->>>>>>> origin/main
 | 有一份是 `result: BLOCKED` | 始终 | 留在测试阶段。不回到 implement，也不进入审查。 |
 | 有一份是 `result: FAIL` | 始终 | 回到 implement。 |
 

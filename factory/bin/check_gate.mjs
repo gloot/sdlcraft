@@ -76,7 +76,6 @@ function walkFiles(dir, out = []) {
   return out
 }
 
-<<<<<<< HEAD
 function projectKind(track) {
   const path = join(track, "state", "project.md")
   if (!existsSync(path)) return ""
@@ -90,8 +89,6 @@ function otherStackFiles(track, errors) {
   }
 }
 
-=======
->>>>>>> origin/main
 function implPackages(track, errors) {
   const project = dirname(dirname(track))
   const modulesFile = join(track, "design", "modules.md")
@@ -143,30 +140,20 @@ function check(track, spec, task) {
     }
     return texts.get(rel)
   }
-<<<<<<< HEAD
   const kind = projectKind(track)
   if (!kind) errors.push("missing or empty: state/project.md")
   else if (!["新项目", "工作流栈", "其他栈"].includes(kind)) errors.push("state/project.md 判定 invalid")
   if (kind === "其他栈") otherStackFiles(track, errors)
   const skipNeedles = kind === "其他栈" ? new Set(["BaseEntity", ".env", "check_env.mjs"]) : new Set()
-=======
->>>>>>> origin/main
   for (const rel of spec.files) {
     if (!read(rel).trim()) errors.push("missing or empty: " + expand(rel))
   }
   for (const [rel, needle] of spec.needles) {
-<<<<<<< HEAD
     if (skipNeedles.has(needle)) continue
     if (!read(rel).includes(needle)) errors.push(expand(rel) + " missing marker: " + needle)
   }
   const flags = spec.flags.filter((flag) => kept.has(flag))
   if (flags.includes("prior-tasks-passed: true") && kind !== "其他栈") implPackages(track, errors)
-=======
-    if (!read(rel).includes(needle)) errors.push(expand(rel) + " missing marker: " + needle)
-  }
-  const flags = spec.flags.filter((flag) => kept.has(flag))
-  if (flags.includes("prior-tasks-passed: true")) implPackages(track, errors)
->>>>>>> origin/main
   if (flags.includes("detail-links: true") && read("tasks/task-plan.md")) {
     for (const name of [...new Set(read("tasks/task-plan.md").match(/task_detail_T\d+\.md/g) || [])]) {
       if (!existsSync(join(track, "tasks", name))) errors.push("missing detail: tasks/" + name)

@@ -16,7 +16,6 @@
 | code-review | `factory/phases/code-review.md` | `--phase code-review` |
 | release | `factory/phases/release.md` | `--phase release` |
 
-<<<<<<< HEAD
 ## 其他栈
 | 事项 | 条件 | 做法 |
 | --- | --- | --- |
@@ -24,8 +23,6 @@
 | 阶段卡 | 判定是新项目或工作流栈 | 仍读上表阶段卡 |
 | 基线 | 判定是其他栈 | 设计、实现和测试读 `existing/`。不改写成工作流栈的包名和命令 |
 
-=======
->>>>>>> origin/main
 - 没有 `node` ⇒ 把命令换成 `python factory/bin/check_gate.py`，参数相同。
 - `implement` 与 `test` ⇒ 按任务串行循环。
 - 当前任务测试门禁 `PASS` 之后 ⇒ 才进入下一任务。

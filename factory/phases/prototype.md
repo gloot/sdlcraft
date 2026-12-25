@@ -94,11 +94,7 @@ STOP-IF: design 不是 approved、未生成 prototype/index.html、或 prototype
 | 事项 | 条件 | 做法 |
 | --- | --- | --- |
 | 未返回 | 子会话还没返回 | `next_action` 保持 `/factory-phase prototype`。不跑门禁 |
-<<<<<<< HEAD
 | 区块 | 每一端页面已写完 | 主会话先运行该端的 `check_prototype_blocks.mjs`。不在子会话里跑。检查原因不写进门禁 |
-=======
-| 区块 | 每一端页面已写完 | 主会话先运行该端的 `check_prototype_blocks.mjs`。不在子会话里跑。三条原因不写进门禁 |
->>>>>>> origin/main
 | 检查 | 全部端的区块检查都已通过 | 主会话运行 `node factory/bin/check_gate.mjs --phase prototype`。不在子会话里跑门禁。待造不阻断 |
 | 页面和功能点要盖住发现里要做的页面和功能点 | 始终 | 页面和功能点要盖住发现里要做的页面和功能点。 |
 | 页面内容和操作要盖住数据模型的实体、字段，以及 `ope | 始终 | 页面内容和操作要盖住数据模型的实体、字段，以及 `openapi.yaml` 的路径。 |

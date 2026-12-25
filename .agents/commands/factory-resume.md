@@ -21,10 +21,7 @@ STOP-IF: 产物和状态文件互相矛盾
 
 4. 继续
 - `node factory/bin/program.mjs decide --root <项目空间>` 的 mode 是 `switch-module` 或 `switch-integrate` ⇒ 运行 `node factory/bin/program.mjs hold --root <项目空间>`。不执行 code-review。
-<<<<<<< HEAD
 - `state/project.md` 的判定是其他栈，且当前阶段是 `design`、`implement` 或 `test` ⇒ 读 `factory/phases/<阶段>-other.md`。
-=======
->>>>>>> origin/main
 - 其余 ⇒ 执行修正后的 `next_action`。
 - 已经 `PASS` 的阶段 ⇒ 不重跑。
 

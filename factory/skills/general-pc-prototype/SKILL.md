@@ -26,10 +26,7 @@ STOP-IF: 见文末常见错误表
 | 3 | 地区 | 不写 `data-region`。不链接 `eu.css`、`sea.css`、`me.css`、`ea.css` |
 | 4 | 表单 | 分组表单和弹窗只按 `pages/index.md` 的对应行 |
 | 5 | 容器 | 宽高按 `containers.md`。索引没有的页面或容器停下并记下缺口 |
-<<<<<<< HEAD
 | 5 | 造块 | 没有同名组件时按该端 token、样式、块名和字段造块。不复制不相干组件的类名和 `data-ui` |
-=======
->>>>>>> origin/main
 | 6 | 保存 | 保存和提交调用 `pc.js` 的 `tell`。不把结果文案插入表格 |
 | 7 | 样式 | 不写 `style` 属性。工厂外壳 `first.pc` 指向页面总览的第一页文件 |
 

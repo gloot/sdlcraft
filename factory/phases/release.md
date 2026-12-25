@@ -21,12 +21,8 @@ STOP-IF: code-review 不是 PASS，或还没有 PR 地址
 | --- | --- | --- |
 | 写 `tasks/release.md` | 始终 | 写 `tasks/release.md`。 |
 | 有 PR 地址 | 始终 | 才写 `result: READY`，并保留「PR」这一节。 |
-<<<<<<< HEAD
 | 记录 | 始终 | 写上任务编号、部署核对、冒烟、回滚和剩余风险。 |
 | 回滚 | 没有回滚步骤 | 不写 `result: READY` |
-=======
-| 记录 | 始终 | 写上任务编号和剩余风险。 |
->>>>>>> origin/main
 
 ## 3. 门禁
 | 事项 | 条件 | 做法 |

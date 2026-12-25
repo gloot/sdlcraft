@@ -46,7 +46,6 @@ def pointer(root: Path) -> str:
     return match.group(1)
 
 
-<<<<<<< HEAD
 def project_kind(track: Path) -> str:
     path = track / "state" / "project.md"
     if not path.is_file():
@@ -62,8 +61,6 @@ def other_stack_files(track: Path, errors: list[str]) -> None:
             errors.append("missing or empty: " + rel)
 
 
-=======
->>>>>>> origin/main
 def impl_packages(track: Path, errors: list[str]) -> None:
     project = track.parent.parent
     modules = track / "design" / "modules.md"
@@ -127,7 +124,6 @@ def check(track: Path, spec: dict, task: str) -> list[str]:
             texts[rel] = path.read_text(encoding="utf-8") if path.is_file() else ""
         return texts[rel]
 
-<<<<<<< HEAD
     kind = project_kind(track)
     if not kind:
         errors.append("missing or empty: state/project.md")
@@ -136,25 +132,16 @@ def check(track: Path, spec: dict, task: str) -> list[str]:
     if kind == "其他栈":
         other_stack_files(track, errors)
     skip_needles = {"BaseEntity", ".env", "check_env.mjs"} if kind == "其他栈" else set()
-=======
->>>>>>> origin/main
     for rel in spec["files"]:
         if not read(rel).strip():
             errors.append("missing or empty: " + expand(rel))
     for rel, needle in spec["needles"]:
-<<<<<<< HEAD
         if needle in skip_needles:
             continue
         if needle not in read(rel):
             errors.append(expand(rel) + " missing marker: " + needle)
     flags = [flag for flag in spec["flags"] if flag in KEPT]
     if "prior-tasks-passed: true" in flags and kind != "其他栈":
-=======
-        if needle not in read(rel):
-            errors.append(expand(rel) + " missing marker: " + needle)
-    flags = [flag for flag in spec["flags"] if flag in KEPT]
-    if "prior-tasks-passed: true" in flags:
->>>>>>> origin/main
         impl_packages(track, errors)
     if "detail-links: true" in flags and read("tasks/task-plan.md"):
         seen = set(re.findall(r"task_detail_T\d+\.md", read("tasks/task-plan.md")))

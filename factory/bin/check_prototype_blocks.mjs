@@ -110,7 +110,6 @@ async function openBrowser() {
       await page.send("Runtime.enable")
       const loaded = page.send("Page.navigate", { url })
       await loaded
-<<<<<<< HEAD
       await page.send("Runtime.evaluate", {
         expression: `Promise.race([
           Promise.all([
@@ -122,9 +121,6 @@ async function openBrowser() {
         awaitPromise: true,
       })
       await sleep(200)
-=======
-      await sleep(700)
->>>>>>> origin/main
       return {
         page,
         async close() {
@@ -163,7 +159,6 @@ const inspectSource = `(() => {
   if (!linked.length || !sheets.length || !token) {
     findings.push({ part: "page", reason: "样式未生效" });
   }
-<<<<<<< HEAD
   const main = document.querySelector("section.page, .app-main, [data-shell='content'], .phone") || document.body;
   const mainRect = main.getBoundingClientRect();
   if (!mainRect.width || !mainRect.height) {
@@ -178,8 +173,6 @@ const inspectSource = `(() => {
       break;
     }
   }
-=======
->>>>>>> origin/main
   const gapToken = parseFloat(token) || 0;
   const halfGap = gapToken > 0 ? gapToken / 2 : 2;
 

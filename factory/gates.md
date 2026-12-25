@@ -2,10 +2,7 @@
 
 ## discovery
 
-<<<<<<< HEAD
 file: state/project.md
-=======
->>>>>>> origin/main
 file: requirements/raw-requirement.md
 file: requirements/discovery.md
 file: requirements/clarification.md
@@ -63,18 +60,12 @@ needle: requirements/requirement-spec.md :: ## 外部依赖
 needle: requirements/requirement-spec.md :: ## 假设
 needle: requirements/requirement-spec.md :: 业务目标
 needle: requirements/requirement-spec.md :: FR-
-<<<<<<< HEAD
 needle: requirements/requirement-spec.md :: AC-
-=======
->>>>>>> origin/main
 needle: requirements/user-stories.md :: US-
 needle: requirements/user-stories.md :: ## 验收
 needle: requirements/user-stories.md :: FR-
 needle: requirements/review.md :: 结论：通过
-<<<<<<< HEAD
 needle: state/project.md :: 判定:
-=======
->>>>>>> origin/main
 needle: state/approval.yaml :: requirement: approved
 
 ## design
@@ -184,11 +175,8 @@ needle: tasks/test_result_{task}.md :: ## 集成测试
 needle: tasks/test_result_{task}.md :: ## 黑盒测试
 needle: tasks/test_result_{task}.md :: ## 功能点
 needle: tasks/task_detail_{task}.md :: ## 验证
-<<<<<<< HEAD
 needle: tasks/task_detail_{task}.md :: ## 验收
 needle: tasks/task_detail_{task}.md :: ## 就绪
-=======
->>>>>>> origin/main
 needle: tasks/task_detail_{task}.md :: 先失败：
 prior-tasks-passed: true
 
@@ -196,11 +184,8 @@ prior-tasks-passed: true
 
 file: tasks/code-review.md
 file: tasks/task-plan.md
-<<<<<<< HEAD
 file: tasks/journey.md
 needle: tasks/journey.md :: result: PASS
-=======
->>>>>>> origin/main
 needle: tasks/code-review.md :: result: PASS
 needle: tasks/code-review.md :: ## 需求一致性
 needle: tasks/code-review.md :: 实现位置
@@ -213,9 +198,6 @@ file: tasks/release.md
 file: tasks/code-review.md
 needle: tasks/release.md :: result: READY
 needle: tasks/release.md :: ## PR
-<<<<<<< HEAD
 needle: tasks/release.md :: ## 部署
 needle: tasks/release.md :: 回滚
-=======
->>>>>>> origin/main
 needle: tasks/code-review.md :: result: PASS

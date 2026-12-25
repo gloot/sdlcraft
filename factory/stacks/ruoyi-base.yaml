@@ -99,8 +99,4 @@ selectable_styles:
   h5: [miniprogram, uni-app]
 
 other_stacks:
-<<<<<<< HEAD
   rule: 判定是其他栈时，运行时、目录、包名和验证命令以 openspec/{track}/existing/ 为准。设计、实现和测试读对应的 other 阶段卡和技能。不改写成工作流栈的包名和命令。门禁仍用本工厂的产物与标题，不改阶段顺序。
-=======
-  rule: 用户指定其他语言或框架时，在 design/modules.md 写明运行时、目录、包名和验证命令。门禁仍用本工厂的产物与标题，不改阶段顺序。
->>>>>>> origin/main
