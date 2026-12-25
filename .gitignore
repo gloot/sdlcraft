@@ -1,0 +1,4 @@
+gitea.local
+.env
+node_modules/
+*.log

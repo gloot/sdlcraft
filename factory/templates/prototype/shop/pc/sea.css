@@ -1,0 +1,22 @@
+html[data-region="sea"] {
+  --mall-bg: #fff7ed;
+  --mall-ink: #431407;
+  --mall-primary: #ea580c;
+  --mall-accent: #c2410c;
+  --mall-card: #fff;
+  --mall-line: #fed7aa;
+  --mall-head: #fff7ed;
+  --mall-muted: #9a3412;
+  --mall-was: #c2410c;
+  --mall-danger: #b91c1c;
+  --mall-ok-bg: #ecfdf5;
+  --mall-ok-ink: #047857;
+  --mall-err-bg: #fef2f2;
+  --mall-radius: 12px;
+  --mall-width: 1200px;
+  --mall-space: 8px;
+  --mall-gap: 4px;
+  --mall-label: 2px;
+  --mall-font: "Segoe UI", sans-serif;
+  --mall-ui: "Segoe UI", sans-serif;
+}

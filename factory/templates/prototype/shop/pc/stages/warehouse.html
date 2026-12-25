@@ -1,0 +1,33 @@
+<!-- 与 gallery.html 中 data-process-panel=warehouse 一致。不含外壳，外壳在 shell.html。生成时放进 data-shell="content"。 -->
+<div data-process-panel="warehouse" hidden>
+    <div class="workbar mall-wrap"><b>仓储</b><button class="mall-btn ghost" type="button" data-go="inbound">入库</button><button class="mall-btn ghost" type="button" data-go="stock">库存</button><button class="mall-btn ghost" type="button" data-go="pick">拣货</button></div>
+    <section class="page mall-wrap stack" data-page="inbound" data-ui="page" data-part="work">
+      <h2>入库预报</h2>
+      <form class="query" data-ui="form"><label class="mall-field">ASN<input class="w-200" value="ASN-1001"></label><label class="mall-field">预计到仓<input class="w-200" type="date" value="2026-11-16"></label><button class="mall-btn" type="button" data-go="receive">去收货</button></form>
+      <table class="sheet"><thead><tr><th>预报</th><th>商品</th><th>数量</th><th>状态</th></tr></thead><tbody><tr><td>ASN-1001</td><td>帆布托特包</td><td>20</td><td>在途</td></tr></tbody></table>
+    </section>
+    <section class="page mall-wrap stack" data-page="receive" data-ui="page" hidden>
+      <h2>收货质检 ASN-1001</h2>
+      <article class="card stack"><p>预报 20 · 实收 20 · 良品 20 · 次品 0</p><button class="mall-btn" type="button" data-go="putaway">去上架</button></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="stock" data-ui="page" hidden>
+      <h2>库存</h2>
+      <form class="query" data-ui="query"><label class="mall-field">SKU<input class="w-200" placeholder="搜索"></label><button class="mall-btn" type="button">查询</button></form>
+      <table class="sheet"><thead><tr><th>商品</th><th>库位</th><th>可售</th><th>占用</th></tr></thead><tbody><tr><td>帆布托特包</td><td>A-01</td><td>20</td><td>1</td></tr><tr><td>轻便旅行袋</td><td>A-02</td><td>8</td><td>0</td></tr></tbody></table>
+      <button class="mall-btn" type="button" data-go="pick">拣货 MOCK-1001</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="pick" data-ui="page" hidden>
+      <h2>拣货打包 MOCK-1001</h2>
+      <ol class="timeline"><li>领取任务</li><li>A-01 拣帆布托特包 × 1</li><li>复核重量</li><li>出库交接</li></ol>
+      <button class="mall-btn" type="button" data-tell="已出库" data-go="waybill">交接物流</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="putaway" data-ui="page" hidden>
+      <h2>上架</h2>
+      <form class="card form-grid span-row" data-ui="form"><label class="mall-field">库位<input value="A-01"></label><label class="mall-field">数量<input value="20"></label><div class="span-2"><button class="mall-btn" type="button" data-tell="已上架" data-go="stock">确认上架</button></div></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="transfer" data-ui="page" hidden>
+      <h2>调拨</h2>
+      <form class="query span-row" data-ui="query"><label class="mall-field">自<input class="w-200" value="A-01"></label><label class="mall-field">至<input class="w-200" value="B-02"></label><button class="mall-btn" type="button" data-tell="已调拨">确认</button></form>
+      <table class="sheet span-row"><thead><tr><th>商品</th><th>数量</th><th>状态</th></tr></thead><tbody><tr><td>帆布托特包</td><td>4</td><td>待移</td></tr></tbody></table>
+    </section>
+  </div>

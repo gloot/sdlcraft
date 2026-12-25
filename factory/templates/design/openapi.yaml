@@ -1,0 +1,12 @@
+openapi: 3.0.3
+info:
+  title: track-api
+  version: 0.1.0
+paths: {}
+# 每个实现模块的 server.servlet.context-path 为 /{module}。路径不要以 /admin 开头。
+# 会改数据的操作写 x-role 和 x-login。x-role 抄规格角色表里的角色名。x-login 写 要 或 不要。空着不写不要。
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

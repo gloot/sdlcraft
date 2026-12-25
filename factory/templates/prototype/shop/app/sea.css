@@ -1,0 +1,19 @@
+html[data-region="sea"] {
+  --app-bg: #fff7ed;
+  --app-ink: #431407;
+  --app-primary: #ea580c;
+  --app-accent: #c2410c;
+  --app-card: #fff;
+  --app-line: #fed7aa;
+  --app-radius: 16px;
+  --app-space: 6px;
+  --app-gap: 4px;
+  --app-label: 2px;
+  --app-muted: #9a3412;
+  --app-was: #c2410c;
+  --app-danger: #b91c1c;
+  --app-ok-bg: #ecfdf5;
+  --app-ok-ink: #047857;
+  --app-err-bg: #fef2f2;
+  --app-name: #fff7ed;
+}

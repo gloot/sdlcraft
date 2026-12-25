@@ -1,0 +1,9 @@
+{
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node factory/hooks/claude-hook.mjs SessionStart" }] }],
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "node factory/hooks/claude-hook.mjs UserPromptSubmit" }] }],
+    "PreCompact": [{ "hooks": [{ "type": "command", "command": "node factory/hooks/claude-hook.mjs PreCompact" }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "node factory/hooks/claude-hook.mjs Stop" }] }],
+    "PreToolUse": [{ "hooks": [{ "type": "command", "command": "node factory/hooks/claude-hook.mjs PreToolUse" }] }]
+  }
+}

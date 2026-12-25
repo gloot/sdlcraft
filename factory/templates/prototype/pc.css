@@ -1,0 +1,76 @@
+/* 停用。PC 商城改用 pc/ 目录的地区 CSS。不要再链接本文件。 */
+html[data-client="pc"] { background: #fff; color: #111827; }
+html[data-client="pc"] [data-ui="page"] {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 24px 24px 48px;
+}
+@media (min-width: 1280px) {
+  html[data-client="pc"] [data-ui="page"] { max-width: 1280px; }
+}
+html[data-client="pc"] [data-ui="page"] > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  margin-bottom: 16px;
+}
+html[data-client="pc"] [data-ui="menu-scroll"] {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  overflow-x: auto;
+}
+html[data-client="pc"] [data-ui="menu-scroll"] a { color: inherit; text-decoration: none; }
+html[data-client="pc"] [data-ui="query"] {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+html[data-client="pc"] [data-ui="field"] { display: flex; flex-direction: column; gap: 4px; min-width: 240px; }
+html[data-client="pc"] [data-ui="field"] input,
+html[data-client="pc"] [data-ui="field"] select {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}
+html[data-client="pc"] [data-ui="list"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 1024px) {
+  html[data-client="pc"] [data-ui="list"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+html[data-client="pc"] [data-ui="list"] > li,
+html[data-client="pc"] [data-ui="card"] {
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+}
+html[data-client="pc"] [data-ui="list"] img,
+html[data-client="pc"] [data-ui="card"] img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+html[data-client="pc"] [data-ui="button"] {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #111827;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+html[data-client="pc"] [data-ui="button"][data-intent="default"] { background: #fff; color: #111827; border: 1px solid #d1d5db; }
+html[data-client="pc"] [data-ui="page"] > p:not([data-ui]),
+html[data-client="pc"] [data-ui="page"] > footer { margin: 0 0 12px; color: #6b7280; }
+html[data-client="pc"] [data-ui="empty"],
+html[data-client="pc"] [data-ui="result"] { padding: 48px 16px; text-align: center; color: #6b7280; }

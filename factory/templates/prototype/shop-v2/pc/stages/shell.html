@@ -1,0 +1,25 @@
+<!-- 所有 PC 页面共用这一套。生成时只装一次，阶段页面放进带 mall-wrap 的 data-shell="content"。不要另写样式。 -->
+<div data-shell="mall">
+    <header class="mall-header" data-part="header">
+      <div class="mall-wrap">
+        <strong class="logo">MALL</strong>
+        <form class="mall-search" data-part="search" data-ui="query">
+          <input data-ui="field" placeholder="搜索商品、品牌">
+          <button class="mall-btn" data-ui="button" data-intent="primary" type="button" data-go="search">搜索</button>
+        </form>
+        <button class="mall-btn" data-intent="default" type="button" data-open="#currency">USD</button>
+        <button class="mall-btn" data-intent="default" type="button" data-go="login">账户</button>
+        <button class="mall-btn" data-intent="default" type="button" data-go="orders">订单</button>
+        <button class="mall-btn" data-intent="default" type="button" data-go="cart" data-part="cart">购物车 <span class="cart-badge">1</span></button>
+      </div>
+    </header>
+    <div class="mall-wrap" data-shell="content"></div>
+    <footer class="mall-footer" data-part="footer">
+      <div class="mall-wrap">
+        <div><b>帮助</b><p>尺码、支付、账户</p></div>
+        <div><b>配送</b><p>本地仓、直邮、时效</p></div>
+        <div><b>售后</b><p>退货、退款、保障</p></div>
+        <div><b>商家</b><p>入驻、结算、规则</p></div>
+      </div>
+    </footer>
+</div>

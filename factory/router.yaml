@@ -1,0 +1,40 @@
+version: "1.0"
+rules:
+  - 先读指针、阶段、resume 和阶段卡正文一次，再按该阶段技能的 LOAD 加载一次。不另列 read。
+  - 禁止为了“上下文完整”加载其他阶段技能。
+  - 上游产物状态不是已批准或门禁 PASS 时，禁止当作契约使用。
+
+phases:
+  discovery:
+    agent: factory/agents/product-manager.md
+    skill: factory/skills/requirement-discovery/SKILL.md
+
+  design:
+    agent: factory/agents/architect.md
+    skill: factory/skills/solution-design/SKILL.md
+
+  prototype:
+    agent: factory/agents/frontend-designer.md
+    skill: factory/skills/prototype/SKILL.md
+
+  task-plan:
+    agent: factory/skills/factory-orchestrator/SKILL.md
+    skill: factory/skills/task-planning/SKILL.md
+
+  implement:
+    agent: factory/agents/fullstack-developer.md
+    skill: factory/skills/implementation/SKILL.md
+
+  test:
+    agent: factory/agents/tester.md
+    skill: factory/skills/testing/SKILL.md
+
+  code-review:
+    agent: factory/agents/code-reviewer.md
+    skill: factory/skills/code-review/SKILL.md
+
+  release:
+    skill: factory/skills/release/SKILL.md
+
+  integrate:
+    skill: factory/skills/integrate/SKILL.md

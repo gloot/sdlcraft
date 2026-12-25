@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-client="pc" data-region="cn" data-nav="replace">
+<head>
+  <meta charset="utf-8">
+  <title>MOCK · 页面名</title>
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../pc.css">
+</head>
+<body>
+  <p class="mock-tag">MOCK</p>
+  <section data-ui="page" data-state="ready">
+    <form data-ui="query" data-show="ready empty none error">
+      <label data-ui="field">名称<input name="name"></label>
+      <button data-ui="button" data-intent="primary" type="button">查询</button>
+      <button data-ui="button" data-intent="default" type="button">重置</button>
+    </form>
+    <div data-ui="toolbar" data-show="ready empty">
+      <button data-ui="button" data-intent="primary" type="button">新增</button>
+    </div>
+    <p data-ui="result" data-show="loading">加载中</p>
+    <table data-ui="table" data-show="ready">
+      <thead><tr><th>名称</th><th>操作</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p data-ui="empty" data-show="empty">暂无数据</p>
+    <p data-ui="empty" data-show="none">无匹配结果</p>
+    <p data-ui="result" data-show="error">加载失败</p>
+    <p data-ui="result" data-show="denied">无权限</p>
+    <nav data-ui="pagination" data-show="ready"></nav>
+    <p data-ui="message" hidden></p>
+  </section>
+  <script>
+    const mock = { rows: [{ name: "示例" }] }
+    const page = document.querySelector('[data-ui="page"]')
+    const body = document.querySelector('[data-ui="table"] tbody')
+    function render() {
+      body.innerHTML = mock.rows.map((row) => "<tr><td>" + row.name + "</td><td></td></tr>").join("")
+    }
+    function setState(name) { page.dataset.state = name }
+    function tell(text) {
+      const el = document.querySelector('[data-ui="message"]')
+      el.textContent = text
+      el.hidden = false
+      clearTimeout(tell.timer)
+      tell.timer = setTimeout(() => { el.hidden = true }, 2000)
+    }
+    render()
+  </script>
+</body>
+</html>

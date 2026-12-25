@@ -1,0 +1,106 @@
+id: ruoyi-base
+root: D:/projects/ai-projects/claudes/ruoyi-base
+rule: 目标仓库已有工程时，沿用目标仓库的目录和脚本。业务实现类的包必须是 {basePackage}.modules.{module}，不沿用已有的 {basePackage}.{module}。新模块按基线的分层方式添加，禁止把业务写进系统管理模块。
+
+backend:
+  stack: Java 8 / Spring Boot 2.6 / Spring Security / MyBatis-Plus / MySQL / Redis / Druid / JWT
+  stable_root: D:/projects/ai-projects/claudes/ruoyi-base/weis-backend
+  stable_modules: [weis-common, weis-framework, weis-manage]
+  parent: com.weis:shopz:1.0-SNAPSHOT
+  env_file: .env
+  skeleton: factory/templates/backend
+  layout:
+    api_module: "{app}-business/{app}-api/{app}-api-{module}"
+    api_package: "{basePackage}.api.{module}"
+    api_holds: [entity, vo, dto, feign]
+    impl_module: "{app}-business/{app}-modules/{app}-{module}"
+    impl_package: "{basePackage}.modules.{module}"
+    impl_holds: [controller, mapper, service, utils]
+    base_module: "{app}-business/{app}-base"
+    business_dir: "{app}-business"
+    ui_dir: "{app}-ui"
+    mall_dir: "{app}-mall"
+    app_dir: "{app}-app"
+    mp_dir: "{app}-mp"
+    ui_copy_from: D:/projects/ai-projects/claudes/ruoyi-base/RuoYi-Vue3
+    mall_copy_from: D:/projects/ai-projects/claudes/ruoyi-base/weis-mall
+    app_copy_from: D:/projects/ai-projects/claudes/ruoyi-base/weis-app
+  rules:
+    - 契约模块与实现模块分开。
+    - 契约、实现、base 只放在 {app}-business 下。
+    - 实现模块路径只用 {app}-business/{app}-modules/{app}-{module}。
+    - 业务实现类的包只用 {basePackage}.modules.{module}。契约类的包只用 {basePackage}.api.{module}。禁止写在 {basePackage}.{module}。仓库里已有直接包名也不沿用。
+    - 新建项目按 factory/templates/backend/module.md 拷贝骨架和各端。
+    - 管理端、商城、App 不从 weis-backend 拷贝。
+    - 新建模块按 factory/templates/backend/module.md。
+    - 稳定模块通过远程 Maven 使用，镜像为本机 settings.xml 的阿里云配置。
+    - 实现模块独立启动配置，不依赖管理端入口模块。
+    - 契约模块依赖 weis-common。实现模块依赖 weis-framework。其余按 factory/templates/backend/baseline.md 按需添加。
+    - 实体继承 com.weis.common.core.domain.BaseEntity。控制器继承 com.weis.common.core.controller.BaseController。
+    - 运行端口、数据库、Redis、上传目录只写在 .env。
+    - 实现模块按包存放。controller 以 Controller 结尾并继承 BaseController。mapper 以 Mapper 结尾并继承 BaseMapper，不用 Repository。service 先写 IXxxxService 并继承 IService，再在 service/impl 写 IXxxxServiceImpl 并继承 ServiceImpl。其他类放进语义相符的包。工具放 utils。基线第 2 节已有的类直接用，不另造。
+    - 建表、更新表、数据迁移、菜单、角色、权限、用户和关联脚本写入轨道 openspec/{track}/tasks/sqls。全轨道共用 schema.sql、data.sql、auth.sql、user.sql，不以任务编号分文件。菜单先写模块菜单，再写其下子菜单，不只有一级。design/migration.md 仍只写升级与回滚说明。
+
+admin_ui:
+  role: 管理后台默认使用本版本
+  root: D:/projects/ai-projects/claudes/ruoyi-base/RuoYi-Vue3
+  version: 3.8.8
+  stack: Vue 3.4 / Vite 5 / Element Plus 2.7 / Pinia / vue-router 4 / axios
+  scripts: [dev, build:prod, build:stage, preview]
+  api: "src/api/{模块码}/{业务接口}.js"
+  system_api: "src/api/{module}/{func}.js"
+  env: "VITE_APP_{MODULE}_API"
+  system_env: "VITE_APP_BASE_API"
+  env_files: [".env.development", ".env.production", ".env.staging"]
+  views: "src/views/{module}/"
+  store: "src/store/modules/{name}.js"
+  router: src/router/index.js
+  rules:
+    - 新项目的管理端写在 {app}-ui，目录结构沿用 RuoYi-Vue3。不把业务写回基线仓库。
+    - admin 模块保持 VITE_APP_BASE_API，通过 import.meta.env 读取。系统接口仍走原有 baseURL。
+    - "其他业务模块在 .env.development、.env.production、.env.staging 写 VITE_APP_{模块码大写}_API。模块码取设计里的模块名，原样转大写。"
+    - "这些接口写在 src/api/{模块码}/{业务接口}.js。开头是 export const hostPort = process.env.VITE_APP_{模块码大写}_API。url 写成 hostPort + '/方法路径'。"
+    - "这套不用于 {app}-mall、{app}-app、{app}-mp。"
+    - 组件使用 Element Plus，状态使用 Pinia。禁止按 Vue 2、Vuex 或 Element UI 新建管理端。
+
+pc:
+  stack: Next.js 14 / React 18 / TypeScript / Ant Design 5 / Tailwind / zustand
+  notes:
+    - 金额使用 decimal.js，禁止二进制浮点记账。
+    - 需要多语言时使用 URL 语言前缀。
+    - 需要阿拉伯语时使用 CSS 逻辑属性，支持 dir=rtl。
+  spec: D:/projects/ai-projects/claudes/ruoyi-base/devs/PC端前端跨境商城平台技术选型.md
+
+app:
+  stack: Flutter 3 / Dart 3 / Riverpod / go_router / Dio
+  spec: D:/projects/ai-projects/claudes/ruoyi-base/devs/手机端APP前端技术选型.md
+
+h5:
+  role: 小程序或 H5。运行时以 design/modules.md 为准。
+  stack: 微信小程序基础组件
+  rules:
+    - 未指定工程时，组件使用 view、form、input、button、scroll-view。
+    - 指定 uni-app 或其他框架时，仍按 factory/templates/prototype/components.md 的 data-ui 换成该框架的同等组件。
+
+style:
+  spec: D:/projects/ai-projects/claudes/ruoyi-base/devs/素材站点.md
+  rule: 原型只用可商用素材。优先 CC0。需要署名的素材在原型索引里记录出处。商品图和广告图只用 image_hosts 里的主机，地址集中在轨道 prototype/mock.json，各端共用这一份。
+  image_hosts:
+    - images.unsplash.com
+    - plus.unsplash.com
+    - images.pexels.com
+    - cdn.pixabay.com
+    - pixabay.com
+
+selectable_styles:
+  admin: [element-plus, ant-design-vue]
+  pc: [ant-design, material-ui, tailwind]
+  app: [flutter-material, flutter-cupertino]
+  h5: [miniprogram, uni-app]
+
+other_stacks:
+<<<<<<< HEAD
+  rule: 判定是其他栈时，运行时、目录、包名和验证命令以 openspec/{track}/existing/ 为准。设计、实现和测试读对应的 other 阶段卡和技能。不改写成工作流栈的包名和命令。门禁仍用本工厂的产物与标题，不改阶段顺序。
+=======
+  rule: 用户指定其他语言或框架时，在 design/modules.md 写明运行时、目录、包名和验证命令。门禁仍用本工厂的产物与标题，不改阶段顺序。
+>>>>>>> origin/main

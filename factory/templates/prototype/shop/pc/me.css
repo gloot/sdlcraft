@@ -1,0 +1,23 @@
+html[data-region="me"] {
+  direction: rtl;
+  --mall-bg: #faf6ef;
+  --mall-ink: #44403c;
+  --mall-primary: #92400e;
+  --mall-accent: #a16207;
+  --mall-card: #fff;
+  --mall-line: #e7d7b8;
+  --mall-head: #faf6ef;
+  --mall-muted: #78716c;
+  --mall-was: #a8a29e;
+  --mall-danger: #b91c1c;
+  --mall-ok-bg: #ecfdf5;
+  --mall-ok-ink: #047857;
+  --mall-err-bg: #fef2f2;
+  --mall-radius: 6px;
+  --mall-width: 1200px;
+  --mall-space: 10px;
+  --mall-gap: 6px;
+  --mall-label: 4px;
+  --mall-font: "Segoe UI", "Noto Naskh Arabic", sans-serif;
+  --mall-ui: "Segoe UI", "Noto Naskh Arabic", sans-serif;
+}

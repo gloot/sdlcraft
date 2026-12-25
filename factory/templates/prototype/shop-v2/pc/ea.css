@@ -1,0 +1,22 @@
+html[data-region="ea"] {
+  --mall-bg: #f8fafc;
+  --mall-ink: #111827;
+  --mall-primary: #e11d48;
+  --mall-accent: #be123c;
+  --mall-card: #fff;
+  --mall-line: #e2e8f0;
+  --mall-head: #f8fafc;
+  --mall-muted: #64748b;
+  --mall-was: #94a3b8;
+  --mall-danger: #e11d48;
+  --mall-ok-bg: #ecfdf5;
+  --mall-ok-ink: #047857;
+  --mall-err-bg: #fff1f2;
+  --mall-radius: 0;
+  --mall-width: 1080px;
+  --mall-space: 4px;
+  --mall-gap: 4px;
+  --mall-label: 2px;
+  --mall-font: "Segoe UI", "PingFang SC", "Yu Gothic", sans-serif;
+  --mall-ui: "Segoe UI", "PingFang SC", "Yu Gothic", sans-serif;
+}

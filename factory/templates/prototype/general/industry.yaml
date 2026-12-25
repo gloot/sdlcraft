@@ -1,0 +1,36 @@
+code: general
+label: 通用
+default: false
+clients:
+  - pc
+  - app
+  - h5
+regions: []
+region_default: ""
+rtl: []
+library: false
+fallback: ""
+region_css: false
+forbid_style: true
+checks: []
+markers:
+  pc:
+    - data-part="header"
+    - data-part="footer"
+    - general.css
+  app:
+    - data-part="header"
+    - data-part="tabbar"
+    - data-part="list"
+    - general.css
+  h5:
+    - data-part="header"
+    - data-part="capsule"
+    - data-part="tabbar"
+    - data-part="list"
+    - general.css
+forbid:
+  - eu.css
+  - sea.css
+  - me.css
+  - ea.css

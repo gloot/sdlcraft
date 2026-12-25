@@ -1,0 +1,47 @@
+code: shop-v2
+label: 商城 v2
+default: false
+clients:
+  - pc
+  - app
+  - h5
+regions:
+  - eu
+  - sea
+  - me
+  - ea
+region_default: eu
+rtl:
+  - me
+library: true
+fallback: ""
+region_css: true
+forbid_style: false
+checks:
+  - shop-frame
+markers:
+  pc:
+    - data-part="header"
+    - data-part="search"
+    - data-part="grid"
+    - data-part="card"
+    - data-part="footer"
+    - tailwindcss.3.4.17.js
+    - MOCK-1001
+  app:
+    - data-part="header"
+    - data-part="tabbar"
+    - data-part="list"
+    - MOCK-1001
+  h5:
+    - data-part="header"
+    - data-part="tabbar"
+    - data-part="list"
+    - MOCK-1001
+skins:
+  app:
+    - material.css
+    - cupertino.css
+  h5:
+    - miniprogram.css
+    - uni.css

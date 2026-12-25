@@ -1,0 +1,113 @@
+:root {
+  --side-w: 76px;
+  --line: #d9d9d9;
+  --ink: #1f1f1f;
+  --muted: #8c8c8c;
+  --bg: #f3f4f6;
+  --paper: #fff;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  color: var(--ink);
+  font: 14px/1.5 "Segoe UI", "PingFang SC", sans-serif;
+  background: var(--bg);
+}
+[data-shell="body"] { display: flex; height: 100%; }
+[data-shell="side"] {
+  width: var(--side-w);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: #1f1f1f;
+}
+[data-shell="side"] button {
+  width: 60px;
+  height: 60px;
+  margin: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font: 12px/1.2 "Segoe UI", "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+[data-shell="side"] button.is-on { background: #fff; color: #1f1f1f; }
+[data-shell="region"] {
+  width: var(--side-w);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+}
+[data-shell="region"][hidden] { display: none; }
+[data-shell="region"] button {
+  width: 60px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: 12px/1.2 "Segoe UI", "PingFang SC", sans-serif;
+  cursor: pointer;
+}
+[data-shell="region"] button.is-on { background: #1f1f1f; color: #fff; border-color: #1f1f1f; }
+.stage-wrap { flex: 1; display: flex; justify-content: center; min-width: 0; min-height: 0; height: 100%; }
+.stage-wrap[data-frame="desktop"] iframe { width: 100%; height: 100%; border: 0; background: var(--paper); }
+.stage-wrap[data-frame="phone"] {
+  align-items: stretch;
+  background: #e6e8eb;
+}
+.stage-wrap[data-frame="phone"] iframe {
+  width: min(100%, 26.875rem);
+  height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  border: 12px solid #111;
+  border-radius: 28px;
+  background: var(--paper);
+}
+body[data-client="h5"] .stage-wrap[data-frame="phone"] iframe { border-top-width: 28px; }
+.mock-tag { margin: 0; padding: 4px 12px; background: #fff7e6; color: #ad6800; }
+[id="states"] {
+  position: fixed;
+  z-index: 30;
+  right: 12px;
+  bottom: 12px;
+  width: 220px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 8px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .12);
+}
+[data-ui="page"][data-state="loading"] [data-show]:not([data-show~="loading"]),
+[data-ui="page"][data-state="ready"] [data-show]:not([data-show~="ready"]),
+[data-ui="page"][data-state="empty"] [data-show]:not([data-show~="empty"]),
+[data-ui="page"][data-state="none"] [data-show]:not([data-show~="none"]),
+[data-ui="page"][data-state="error"] [data-show]:not([data-show~="error"]),
+[data-ui="page"][data-state="denied"] [data-show]:not([data-show~="denied"]) { display: none; }
+/* 本文件只保留外壳和状态显隐。管理端外观在 admin/。PC 用 pc.css。App 与 H5 用 mobile.css。 */
+[data-ui="message"] {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 360px;
+  margin: 0;
+  padding: 8px 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+  z-index: 20;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

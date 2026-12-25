@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-client="pc" data-region="cn" data-nav="replace">
+<head>
+  <meta charset="utf-8">
+  <title>MOCK · 详情</title>
+  <link rel="stylesheet" href="../ui.css">
+  <link rel="stylesheet" href="../pc.css">
+</head>
+<body>
+  <p class="mock-tag">MOCK</p>
+  <section data-ui="page" data-state="ready">
+    <div data-ui="toolbar">
+      <button data-ui="button" data-intent="default" type="button">返回</button>
+    </div>
+    <article data-ui="card" data-show="ready">
+      <h1>标题</h1>
+      <p>说明</p>
+    </article>
+    <p data-ui="result" data-show="loading">加载中</p>
+    <p data-ui="result" data-show="error">加载失败</p>
+    <p data-ui="result" data-show="denied">无权限</p>
+  </section>
+  <script>
+    function setState(name) { document.querySelector('[data-ui="page"]').dataset.state = name }
+  </script>
+</body>
+</html>

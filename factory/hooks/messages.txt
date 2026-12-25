@@ -1,0 +1,12 @@
+idle: FACTORY_SNAPSHOT status=idle。没有进行中的轨道。新需求用 /factory-start。
+must: 本快照只决定阶段、门禁和下一步。业务内容仍用本会话对话；变淡的要点重读当前任务关键文件。未通过门禁不得前进。blocked 不是跳过。
+denyReview: 代码审查还不是 PASS，禁止提交、推送或创建/合并 PR。
+denyHook: 工厂钩子失败，已拦截这次动作。
+follow: 执行 next_action。需要用户批准或用户准备依赖时停住，并写明原因。
+drill: 发现稿有单独一行 drill_status: open。先收口当前这一枝，只读 ## 当前枝。已并入业务树的枝不读。再执行原来的 next_action。人的设置留在同一页并写默认值，提交前要有确认。历史和审计照样写上。同一父节点下超过 5 级就另起一级组成继续拆。功能下钻不因提问上限停止。只有大方向判断不了才问用户，问之前把 next_action 写成请用户并停住。数据菜单和模块树已齐，且没有未归数据，才把该行改成 done。
+testNext: 开发子代理已结束。立刻按 factory/phases/test.md 测试当前任务。
+denyAgent: 当前阶段不是 implement，不能启动实现子代理。
+denyTask: 拒绝把后面的任务标成进行中：更早的任务还没有 passed。
+denyPhase: 拒绝进入下一阶段：当前阶段的门禁戳记不是 PASS。
+denyProgram: 程序还有模块未测完，拒绝把本模块轨道写成 code-review 或 release。
+programHold: 本模块测试已通过。运行 hold 切换下一条轨道，不要进入本模块的 code-review。

@@ -1,0 +1,7 @@
+/* 只改外形。页面结构仍由 miniprogram.css 决定。 */
+html[data-skin="uni"] {
+  --app-font: "Segoe UI", sans-serif;
+  --app-radius: 4px;
+}
+html[data-skin="uni"] .btn { border-radius: 4px; }
+html[data-skin="uni"] .capsule { visibility: hidden; }

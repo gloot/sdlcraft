@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户信息采集系统 · 小程序</title>
+  <link rel="stylesheet" href="general.css">
+</head>
+<body>
+  <div class="phone">
+    <section class="login" data-page="login">
+      <header class="nav"><span></span><b>登录</b><span class="capsule"><i></i><em></em></span></header>
+      <div class="pad">
+        <h1>用户信息采集</h1>
+        <p class="lead">使用手机号登录后填写个人资料</p>
+      </div>
+      <label class="field"><span class="req">手机号</span><input value="13800002618"></label>
+      <label class="field"><span class="req">验证码</span><input value="482913"></label>
+      <div class="dock"><button class="btn" type="button" data-go="home">微信一键登录</button></div>
+    </section>
+
+    <div data-app hidden>
+      <header class="nav">
+        <button type="button" data-back hidden>返回</button>
+        <b data-title>采集</b>
+        <span class="capsule" data-part="capsule"><i></i><em></em></span>
+      </header>
+      <div class="stage">
+        <section data-page="home">
+          <div class="pad"><h1>采集类目</h1><p class="lead">陈启明 · 完成 1 / 4 类</p></div>
+          <div class="card list">
+            <button type="button" data-go="profile">个人信息采集 <span class="tag ok">已提交</span></button>
+            <button type="button" data-go="research">个人科研信息采集 <span class="tag warn">草稿</span></button>
+            <button type="button" data-go="education">个人教育历程 <span class="tag warn">草稿</span></button>
+            <button type="button" data-go="overseas">个人海外经历 <span class="tag warn">草稿</span></button>
+          </div>
+        </section>
+        <section data-page="profile" hidden>
+          <label class="field"><span class="req">姓名</span><input value="陈启明"></label>
+          <label class="field"><span class="req">性别</span><select><option>男</option><option>女</option></select></label>
+          <label class="field"><span class="req">手机号</span><input value="13800002618"></label>
+          <label class="field"><span class="req">邮箱</span><input value="qmchen@example.edu.cn"></label>
+          <label class="field"><span class="req">所在单位</span><input value="华东理工大学"></label>
+          <label class="field"><span>职务</span><input value="副教授"></label>
+          <label class="field"><span class="req">通讯地址</span><input value="上海市徐汇区梅陇路 130 号"></label>
+          <label class="field"><span>个人简介</span><textarea>从事多孔催化材料研究。</textarea></label>
+        </section>
+        <section data-page="research" hidden>
+          <div class="card list">
+            <div class="row"><span>论文 · 多孔材料催化进展</span><span class="tag ok">2024</span></div>
+            <div class="row"><span>项目 · 自然科学基金面上</span><span class="tag warn">草稿</span></div>
+          </div>
+        </section>
+        <section data-page="education" hidden>
+          <div class="card list">
+            <div class="row"><span>博士 · 复旦大学 · 化学</span><span>2012–2016</span></div>
+            <div class="row"><span>硕士 · 浙江大学 · 应用化学</span><span>2009–2012</span></div>
+          </div>
+        </section>
+        <section data-page="overseas" hidden>
+          <div class="card list">
+            <div class="row"><span>美国 · MIT · 访问学者</span><span>2018–2019</span></div>
+          </div>
+        </section>
+        <section data-page="stats" hidden>
+          <div class="pad">
+            <div class="metrics">
+              <div class="metric"><span>已提交</span><b>1</b></div>
+              <div class="metric"><span>草稿</span><b>3</b></div>
+              <div class="metric"><span>登记条目</span><b>5</b></div>
+              <div class="metric"><span>类目</span><b>4</b></div>
+            </div>
+            <div class="card pad gap">
+              <span>个人信息</span><div class="barline"><i class="w-100"></i></div>
+              <span>科研信息</span><div class="barline"><i class="w-60"></i></div>
+              <span>教育历程</span><div class="barline"><i class="w-80"></i></div>
+              <span>海外经历</span><div class="barline"><i class="w-40"></i></div>
+            </div>
+          </div>
+        </section>
+        <section data-page="mine" hidden>
+          <div class="mine">
+            <b>陈启明</b>
+            <p class="lead">华东理工大学 · 副教授</p>
+            <button class="btn" type="button" data-go="login">退出登录</button>
+          </div>
+        </section>
+      </div>
+      <div class="dock" data-dock hidden>
+        <button class="btn" type="button">保存</button>
+      </div>
+      <nav class="tabbar" data-part="tabbar">
+        <button type="button" data-tab="home" class="on">采集</button>
+        <button type="button" data-tab="stats">统计</button>
+        <button type="button" data-tab="mine">我的</button>
+      </nav>
+    </div>
+  </div>
+  <script>
+    const titles = { home: "采集", profile: "个人信息", research: "科研信息", education: "教育历程", overseas: "海外经历", stats: "统计", mine: "我的" }
+    const tabs = ["home", "stats", "mine"]
+    const app = document.querySelector("[data-app]")
+    const login = document.querySelector('[data-page="login"]')
+    const back = document.querySelector("[data-back]")
+    const dock = document.querySelector("[data-dock]")
+    function show(id) {
+      if (id === "login") { app.hidden = true; login.hidden = false; return }
+      app.hidden = false
+      login.hidden = true
+      document.querySelectorAll("[data-app] [data-page]").forEach((node) => { node.hidden = node.dataset.page !== id })
+      document.querySelector("[data-title]").textContent = titles[id]
+      const sub = !tabs.includes(id)
+      back.hidden = !sub
+      dock.hidden = id !== "profile"
+      document.querySelectorAll(".tabbar button").forEach((node) => node.classList.toggle("on", node.dataset.tab === (sub ? "home" : id)))
+    }
+    document.addEventListener("click", (event) => {
+      const go = event.target.closest("[data-go]")
+      if (go) show(go.dataset.go)
+      const tab = event.target.closest("[data-tab]")
+      if (tab) show(tab.dataset.tab)
+      if (event.target.closest("[data-back]")) show("home")
+    })
+  </script>
+</body>
+</html>

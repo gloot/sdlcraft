@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-client="pc" data-region="eu" data-nav="replace">
+<head>
+  <meta charset="utf-8">
+  <title>MOCK · PC 商城</title>
+  <script src="tailwindcss.3.4.17.js"></script>
+  <link id="theme" rel="stylesheet" href="eu.css">
+  <link rel="stylesheet" href="mall.css">
+</head>
+<body>
+  <div class="switch">
+    <button type="button" data-theme="eu" class="is-on">欧美</button>
+    <button type="button" data-theme="sea">东南亚</button>
+    <button type="button" data-theme="me">中东</button>
+    <button type="button" data-theme="ea">日韩台湾</button>
+  </div>
+  <nav class="steps">
+    <button type="button" data-go-process="user" data-first="home">用户</button>
+    <button type="button" data-go-process="seller" data-first="seller">商家</button>
+    <button type="button" data-go-process="warehouse" data-first="inbound">仓储</button>
+    <button type="button" data-go-process="logistics" data-first="waybill">物流</button>
+    <button type="button" data-go-process="service" data-first="refund">售后</button>
+    <button type="button" data-go-process="kit" data-first="kit">组件</button>
+  </nav>
+
+  <div data-shell="mall">
+    <div class="promo" data-part="promo"><span data-copy="promo.banner">满额包邮</span></div>
+    <header class="mall-header mall-wrap" data-part="header">
+      <strong class="logo">MALL</strong>
+      <form class="mall-search" data-part="search" data-ui="query">
+        <input data-ui="field" placeholder="搜索商品、品牌" value="帆布包">
+        <button class="mall-btn" data-ui="button" data-intent="primary" type="button" data-go="search">搜索</button>
+      </form>
+      <button class="mall-btn ghost" type="button" data-open="#currency">USD</button>
+      <button class="mall-btn ghost" type="button" data-go="orders">订单</button>
+      <button class="mall-btn ghost" type="button" data-go="cart" data-part="cart">购物车 1</button>
+    </header>
+    <nav class="subnav mall-wrap" data-part="nav">
+      <button type="button" data-go="search">箱包</button>
+      <button type="button" data-go="search">服饰</button>
+      <button type="button" data-go="search">数码</button>
+      <button type="button" data-go="search">家居</button>
+      <button type="button" data-go="home">为你推荐</button>
+    </nav>
+    <div class="mall-wrap" data-shell="content">
+    <div data-process-panel="user">
+    <section class="page mall-wrap stack" data-page="home" data-ui="page">
+      <img data-part="hero" data-shot="hero" src="img/eu/hero.svg" alt="">
+      <div class="trust" data-part="trust"><span class="badge">本地仓</span><span class="badge">包税</span><span class="badge">货到付款</span><span class="badge">买家保障</span><span>预计 7 天送达</span></div>
+      <div class="flash"><div><b>限时秒杀</b><span class="count"> 02:14:08</span></div><button class="mall-btn" type="button" data-go="product">马上抢</button></div>
+      <h2>为你推荐</h2>
+      <div class="grid" data-part="grid">
+        <article class="card" data-part="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><span class="badge">推荐</span><h3>帆布托特包</h3><p class="price">USD 29.00 <span class="was">39.00</span></p><button class="mall-btn" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><span class="badge">本地仓</span><h3>轻便旅行袋</h3><p class="price">USD 39.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><span class="badge">包税</span><h3>不锈钢杯</h3><p class="price">USD 18.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><span class="badge">秒杀</span><h3>无线耳机</h3><p class="price">USD 49.00 <span class="was">69.00</span></p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>亚麻衬衫</h3><p class="price">USD 32.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>运动鞋</h3><p class="price">USD 59.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>太阳镜</h3><p class="price">USD 22.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>收纳盒三件套</h3><p class="price">USD 15.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>香薰蜡烛</h3><p class="price">USD 19.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-ui="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>儿童背包</h3><p class="price">USD 27.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+      </div>
+    </section>
+    <section class="page mall-wrap stack" data-page="search" data-ui="page" hidden>
+      <form class="query" data-part="filter" data-ui="query">
+        <label class="mall-field" data-ui="field">类目<select class="w-200"><option>箱包</option><option>服饰</option></select></label>
+        <label class="mall-field" data-ui="field">发货地<select class="w-200"><option>本地仓</option><option>海外直邮</option></select></label>
+        <label class="mall-field" data-ui="field">价格<input class="w-200" placeholder="最低"></label>
+        <button class="mall-btn" type="button">查询</button>
+        <button class="mall-btn ghost" type="button">重置</button>
+      </form>
+      <div class="tabs" data-tabs data-ui="tabs">
+        <button type="button" data-tab="hot" class="is-on">综合</button>
+        <button type="button" data-tab="price" data-sort="price" data-action="sort">价格</button>
+        <button type="button" data-tab="new">新品</button>
+      </div>
+      <div class="grid" data-part="grid">
+        <article class="card" data-part="card" data-price="29"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>帆布托特包</h3><p class="meta">箱包</p><p class="price">USD 29.00</p><button class="mall-btn" type="button" data-go="product">查看</button></article>
+        <article class="card" data-part="card" data-price="39"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>轻便旅行袋</h3><p class="meta">箱包</p><p class="price">USD 39.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-part="card" data-price="27"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>儿童背包</h3><p class="meta">箱包</p><p class="price">USD 27.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+        <article class="card" data-part="card" data-price="15"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>收纳盒三件套</h3><p class="meta">家居</p><p class="price">USD 15.00</p><button class="mall-btn ghost" type="button" data-go="product">查看</button></article>
+      </div>
+      <div class="pager" data-ui="pagination"><span>共 10 件</span><button class="mall-btn" type="button">1</button><button class="mall-btn ghost" type="button">2</button></div>
+    </section>
+    <section class="page mall-wrap stack" data-page="product" data-ui="page" hidden>
+      <p>首页 / 箱包 / 帆布托特包</p>
+      <div class="buybox" data-part="buybox">
+        <div data-part="gallery">
+          <img class="shot" data-role="hero" data-shot="product" src="img/eu/product.svg" alt="">
+          <div data-part="thumbs">
+            <button type="button" data-action="thumb" class="is-on"><img data-shot="product" src="img/eu/product.svg" alt=""></button>
+            <button type="button" data-action="thumb"><img data-shot="hero" src="img/eu/hero.svg" alt=""></button>
+            <button type="button" data-action="thumb"><img data-shot="product" src="img/eu/product.svg" alt=""></button>
+          </div>
+        </div>
+        <div class="stack">
+          <div data-group="data">
+            <h2>帆布托特包</h2>
+            <p class="price" data-product-price>29.00</p>
+            <div data-part="sku">
+              <button class="chip is-on" type="button" data-action="select" data-price="29" data-stock="12">黑色<small>库存 12</small></button>
+              <button class="chip" type="button" data-action="select" data-price="32" data-stock="4">米色<small>库存 4</small></button>
+              <button class="chip" type="button" data-action="select" data-price="35" data-stock="8">灰色<small>库存 8</small></button>
+              <button class="chip" type="button" data-action="select" data-price="31" data-stock="2">海军蓝<small>库存 2</small></button>
+            </div>
+          </div>
+          <div data-group="ops">
+            <div class="qty" data-part="qty"><button type="button" data-qty="minus">-</button><input value="1"><button type="button" data-qty="plus">+</button></div>
+            <label class="mall-field pay-method" data-part="pay" data-ui="field">支付方式<select><option>在线支付</option><option>货到付款</option></select></label>
+            <div class="dock" data-part="dock">
+              <button class="mall-btn" type="button" data-go="checkout" data-action="buy-now">立即下单</button>
+              <button class="mall-btn ghost" type="button" data-go="cart" data-action="add-cart" data-tell="已加入购物车">加入购物车</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="specs" data-part="specs"><div class="spec-row"><span>材质</span><span>棉帆布</span></div><div class="spec-row"><span>容量</span><span>可装 14 寸电脑</span></div><div class="spec-row"><span>产地</span><span>本地仓</span></div><div class="spec-row"><span>重量</span><span>480 克</span></div><div class="spec-row"><span>尺寸</span><span>38 × 42 × 12 厘米</span></div><div class="spec-row"><span>肩带</span><span>可调节</span></div><div class="spec-row"><span>内袋</span><span>一个拉链袋</span></div><div class="spec-row"><span>洗涤</span><span>手洗</span></div><div class="spec-row"><span>发货</span><span>预计 7 天</span></div><div class="spec-row"><span>退换</span><span>7 天无理由</span></div></div>
+      <div class="rich" data-part="rich"><p>棉帆布，可装 14 寸电脑。</p></div>
+      <div data-tabs data-ui="tabs">
+        <div class="tabs"><button type="button" class="is-on" data-tab="detail">详情</button><button type="button" data-tab="ship">物流与税费</button><button type="button" data-tab="reviews">评价 128</button></div>
+        <div data-tab-panel="detail" data-part="rich"><p>棉帆布，可装 14 寸电脑。支持 7 天无理由。</p></div>
+        <div data-tab-panel="ship" hidden><p>本地仓免清关。直邮需 9 至 15 天，已含进口税。</p></div>
+        <div data-tab-panel="reviews" hidden><article class="card"><b>4.8</b> 做工整齐，五天到货。</article><button class="mall-btn ghost" type="button" data-go="reviews">全部评价</button><button class="mall-btn ghost" type="button" data-go="shop">进店</button></div>
+      </div>
+    </section>
+    <section class="page mall-wrap stack" data-page="cart" data-ui="page" hidden>
+      <article class="cart-line" data-part="cart-line" data-unit="29"><input type="checkbox" checked><img data-shot="product" src="img/eu/product.svg" alt=""><span>帆布托特包</span><span>本店</span><span>黑色</span><span>满 49 减 5</span><div><div class="qty" data-part="qty"><button type="button" data-qty="minus">-</button><input value="1"><button type="button" data-qty="plus">+</button></div><span class="price">29.00</span></div></article>
+      <article class="card row"><span>优惠券 满 49 减 5</span><button class="mall-btn ghost" type="button" data-open="#coupon">选择</button></article>
+      <div class="row"><span>合计 USD <b data-cart-total>29.00</b> · 再买 USD 20.00 包邮</span><button class="mall-btn" type="button" data-go="checkout">去结算</button></div>
+    </section>
+    <section class="page mall-wrap stack" data-page="checkout" data-ui="page" hidden>
+      <div class="order-status" data-part="order-status"><div><span>单号</span><b>MOCK-1001</b></div><div><span>方式</span><b>标准配送</b></div><div><span>状态</span><b>待支付</b></div><div><span>时间</span><b>2026-11-20 10:00</b></div></div>
+      <div class="split">
+        <form class="stack" data-ui="form">
+          <label class="mall-field" data-ui="field">收货人<input value="Ada"></label>
+          <label class="mall-field" data-ui="field">电话<input value="+1 202 555 0108"></label>
+          <label class="mall-field" data-ui="field">地址<input value="12 King Street"></label>
+          <label class="mall-field" data-ui="field">期望送达<input type="date" value="2026-11-20"></label>
+          <div class="toolbar"><button class="chip is-on" type="button">标准 7 天 USD 5.00</button><button class="chip" type="button">快速 3 天 USD 12.00</button><button class="chip" type="button">货到付款</button></div>
+          <button class="mall-btn ghost" type="button" data-open="#addr">新增地址</button>
+          <button class="mall-btn ghost" type="button" data-go="address">地址簿</button>
+        </form>
+        <aside class="card stack"><h3>订单摘要</h3><p>帆布托特包 × 1</p><p>商品 USD 29.00</p><p>运费 USD 5.00</p><p>进口税 已含</p><p class="price">应付 USD 34.00</p><button class="mall-btn" id="pay" type="button" data-tell="支付成功" data-go="pay">支付</button></aside>
+      </div>
+    </section>
+    <section class="page mall-wrap stack" data-page="pay" data-ui="page" hidden>
+      <h2>支付成功</h2>
+      <article class="card stack"><p>订单 <button class="mall-btn ghost" type="button" data-go="order">MOCK-1001</button></p><p>我们将在 24 小时内交给仓库拣货。</p><div class="toolbar"><button class="mall-btn" type="button" data-go="orders">查看订单</button><button class="mall-btn ghost" type="button" data-go="pay-fail">支付未完成</button></div></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="orders" data-ui="page" hidden>
+      <div class="tabs" data-ui="tabs"><button class="is-on" type="button">全部</button><button type="button">待发货</button><button type="button">待收货</button><button type="button" data-go="refund">售后</button></div>
+      <div class="order-board" data-part="order-board">
+        <div class="stack" data-part="order-list">
+          <article class="order-card" data-part="order" data-shipped="1">
+            <div class="order-status" data-part="order-status"><div><span>单号</span><b data-field="no">MOCK-1001</b></div><div><span>方式</span><b>标准配送</b></div><div><span>状态</span><b>已发货</b></div><div><span>发货</span><b>已出库</b></div><div><span>物流</span><b data-field="place">干线运输</b></div><div><span>时间</span><b>2026-11-20 10:00</b></div></div>
+            <button class="mall-btn ghost" type="button" data-action="view-order">查看</button>
+          </article>
+          <article class="order-card" data-part="order">
+            <div class="order-status" data-part="order-status"><div><span>单号</span><b data-field="no">MOCK-1002</b></div><div><span>方式</span><b>标准配送</b></div><div><span>状态</span><b>待发货</b></div><div><span>发货</span><b>待出库</b></div><div><span>物流</span><b data-field="place">待揽收</b></div><div><span>时间</span><b>2026-11-21 09:00</b></div></div>
+            <button class="mall-btn ghost" type="button" data-action="view-order">查看</button>
+          </article>
+        </div>
+        <aside class="stack" data-part="order-side">
+          <div data-part="order-detail" hidden></div>
+          <div class="track" data-part="track" hidden>
+            <div class="track-head" data-part="track-head"><div><span>单号</span><b data-track-no>MOCK-1001</b></div><div><span>当前位置</span><b data-track-place>干线运输</b></div></div>
+            <ol class="timeline"><li><time>11-14 10:00</time><b>仓库已拣货</b><span>本地仓</span></li><li><time>11-14 16:00</time><b>已揽收</b><span>WB1001</span></li><li class="is-on"><time>11-15</time><b>干线运输</b><span>在途</span></li></ol>
+          </div>
+          <div class="recommend" data-part="recommend">
+            <article class="rec" data-part="rec"><img data-shot="product" src="img/eu/product.svg" alt=""><div><b>帆布托特包</b><p>可装 14 寸电脑</p></div></article>
+            <article class="rec" data-part="rec"><img data-shot="product" src="img/eu/product.svg" alt=""><div><b>轻便旅行袋</b><p>短途收纳</p></div></article>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section class="page mall-wrap stack" data-page="order" data-ui="page" hidden>
+      <div class="order-status" data-part="order-status"><div><span>单号</span><b>MOCK-1001</b></div><div><span>方式</span><b>标准配送</b></div><div><span>状态</span><b>待发货</b></div><div><span>发货</span><b>待出库</b></div><div><span>物流</span><b>待揽收</b></div><div><span>时间</span><b>2026-11-20 10:00</b></div></div>
+      <div class="toolbar"><button class="mall-btn" type="button" data-go="track">查看物流</button><button class="mall-btn ghost" type="button" data-go="review">确认收货并评价</button><button class="mall-btn ghost" type="button" data-go="refund">申请售后</button><button class="mall-btn ghost" type="button" data-go="ship-list">商家处理</button></div>
+    </section>
+    <section class="page mall-wrap stack" data-page="track" data-ui="page" hidden>
+      <div class="track" data-part="track">
+        <div class="track-head" data-part="track-head"><div><span>单号</span><b>MOCK-1001</b></div><div><span>当前位置</span><b>干线运输</b></div></div>
+        <ol class="timeline"><li><time>11-14 10:00</time><b>仓库已拣货</b><span>本地仓</span></li><li><time>11-14 16:00</time><b>已揽收</b><span>WB1001</span></li><li class="is-on"><time>11-15</time><b>干线运输</b><span>在途</span></li></ol>
+      </div>
+      <button class="mall-btn ghost" type="button" data-go="exception">查看异常件</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="review" data-ui="page" hidden>
+      <h2>评价 MOCK-1001</h2>
+      <form class="stack" data-ui="form">
+        <div class="toolbar"><button class="chip is-on" type="button">5 星</button><button class="chip" type="button">4 星</button><button class="chip" type="button">3 星</button></div>
+        <label class="mall-field" data-ui="field">内容<textarea>做工整齐，比预计早到。</textarea></label>
+        <button class="mall-btn" id="review" type="button" data-tell="已提交">提交评价</button>
+      </form>
+    </section>
+    <section class="page mall-wrap stack" data-page="reviews" data-ui="page" hidden>
+      <h2>评价</h2>
+      <article class="card row span-row" data-part="score"><b class="price">4.8</b><span>128 条</span></article>
+      <div class="toolbar span-row"><button class="chip is-on" type="button">全部</button><button class="chip" type="button">有图</button></div>
+      <article class="card span-row"><p>4.8 做工整齐，五天到货。</p><div class="row"><img class="block-sm" src="img/eu/product.svg" alt=""></div></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="shop" data-ui="page" hidden>
+      <article class="card row span-row" data-part="shop-head"><img class="block-sm" src="img/eu/product.svg" alt=""><div><b>北欧布艺</b><p>本地仓 · 4.9</p></div></article>
+      <p class="band span-row" data-part="band">满 USD 49 包邮</p>
+      <div class="grid" data-part="grid"><article class="card" data-part="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>帆布托特包</h3><p class="price">USD 29.00</p></article></div>
+    </section>
+    <section class="page mall-wrap stack" data-page="address" data-ui="page" hidden>
+      <h2>地址簿</h2>
+      <article class="card row span-row"><div><b>Ada</b><p>12 King Street</p></div><button class="mall-btn ghost" type="button" data-open="#addr">编辑</button></article>
+      <button class="mall-btn" type="button" data-open="#addr">新增地址</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="pay-fail" data-ui="page" hidden>
+      <h2>支付未完成</h2>
+      <article class="card stack span-row" data-ui="result"><p>MOCK-1001 未支付。</p><div class="toolbar"><button class="mall-btn" type="button" data-go="checkout">重新支付</button><button class="mall-btn ghost" type="button" data-go="orders">查看订单</button></div></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="login" data-ui="page" hidden>
+      <form class="login-card narrow" data-ui="form" data-part="login"><h2>登录</h2><label class="mall-field" data-ui="field"><span>账号</span><input value="ada@example.com"></label><label class="mall-field" data-ui="field"><span>密码</span><input type="password" value="secret"></label><button class="mall-btn span-row" type="button" data-tell="已登录" data-go="account">登录</button></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="account" data-ui="page" hidden>
+      <h2>账户</h2>
+      <article class="card row span-row"><img class="block-sm" src="img/eu/product.svg" alt=""><div><b>Ada</b><p>ada@example.com</p></div></article>
+      <div class="stack span-row"><button class="mall-btn ghost" type="button" data-go="address">地址</button><button class="mall-btn ghost" type="button" data-go="coupons">优惠券</button><button class="mall-btn ghost" type="button" data-go="fav">收藏</button><button class="mall-btn ghost" type="button" data-go="inbox">消息</button><button class="mall-btn ghost" type="button" data-go="notify">通知</button></div>
+    </section>
+    <section class="page mall-wrap stack" data-page="fav" data-ui="page" hidden>
+      <h2>收藏</h2>
+      <div class="grid" data-part="grid"><article class="card" data-part="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>帆布托特包</h3><p class="price">USD 29.00</p><button class="mall-btn" type="button" data-go="product">查看</button></article></div>
+    </section>
+    <section class="page mall-wrap stack" data-page="coupons" data-ui="page" hidden>
+      <h2>优惠券</h2>
+      <article class="card row span-row"><div><b>满 49 减 5</b><p>全场 · 11-30 到期</p></div><button class="mall-btn" type="button" data-go="cart">去使用</button></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="inbox" data-ui="page" hidden>
+      <h2>消息</h2>
+      <button class="card row span-row" type="button" data-go="chat"><span>北欧布艺</span><span>运单清关中</span></button>
+    </section>
+    <section class="page mall-wrap stack" data-page="chat" data-ui="page" hidden>
+      <h2>客服</h2>
+      <div class="card chat span-row" data-part="chat"><div class="stack"><p>您好，运单 WB1001 清关中。</p></div><form class="row"><input data-ui="field" placeholder="输入消息"><button class="mall-btn" type="button" data-tell="已发送">发送</button></form></div>
+    </section>
+    <section class="page mall-wrap stack" data-page="help" data-ui="page" hidden>
+      <h2>帮助</h2>
+      <article class="card span-row"><b>配送</b><p>本地仓约 7 天，直邮 9 至 15 天。</p></article>
+      <button class="mall-btn ghost" type="button" data-open="#size">尺码表</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="notify" data-ui="page" hidden>
+      <h2>通知</h2>
+      <article class="card span-row">MOCK-1001 已揽收。</article>
+    </section>
+    <section class="page mall-wrap stack" data-page="search-empty" data-ui="page" hidden>
+      <h2>无结果</h2>
+      <p data-ui="empty">没有找到「帆布箱」。</p>
+      <div class="grid" data-part="grid"><article class="card" data-part="card"><img data-shot="product" src="img/eu/product.svg" alt=""><h3>帆布托特包</h3><p class="price">USD 29.00</p></article></div>
+    </section>
+  </div>
+
+  <div data-process-panel="seller" hidden>
+    <div class="workbar mall-wrap"><b>卖家中心</b><button class="mall-btn ghost" type="button" data-go="listing">发布商品</button><button class="mall-btn ghost" type="button" data-go="ship-list">待发货</button><button class="mall-btn ghost" type="button" data-go="settle">结算</button><button class="mall-btn ghost" type="button" data-go="case">售后</button></div>
+    <section class="page mall-wrap stack" data-page="seller" data-ui="page" data-part="work">
+      <div class="metric-grid" data-part="metrics"><article class="card metric"><h3>待发货</h3><p class="price">1</p></article><article class="card metric"><h3>待审核售后</h3><p class="price">1</p></article><article class="card metric"><h3>可售库存预警</h3><p class="price">2</p></article><article class="card metric"><h3>待结算</h3><p class="price">USD 29</p></article></div>
+      <div class="toolbar"><button class="mall-btn ghost" type="button" data-go="goods">商品</button><button class="mall-btn ghost" type="button" data-go="promo">活动</button><button class="mall-btn ghost" type="button" data-go="shop-set">店铺</button><button class="mall-btn ghost" type="button" data-go="inbox">消息</button></div>
+      <table class="sheet" data-ui="table"><thead><tr><th>订单</th><th>商品</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>MOCK-1001</td><td>帆布托特包</td><td>待发货</td><td><button class="mall-btn" type="button" data-go="ship">发货</button></td></tr></tbody></table>
+    </section>
+    <section class="page mall-wrap stack" data-page="listing" data-ui="page" hidden>
+      <h2>发布商品</h2>
+      <form class="card form-grid" data-ui="form" data-part="form-page">
+        <label class="mall-field" data-ui="field">名称<input value="帆布托特包"></label>
+        <label class="mall-field" data-ui="field">价格<input value="29.00"></label>
+        <label class="mall-field" data-ui="field">发货地<select><option>本地仓</option><option>直邮</option></select></label>
+        <label class="mall-field" data-ui="field">上架日期<input type="date" value="2026-11-14"></label>
+        <label class="mall-field span-2" data-ui="field">商品说明<textarea>棉帆布，可装 14 寸电脑。</textarea></label>
+        <div class="span-2"><button class="mall-btn" id="list" type="button" data-tell="已上架">上架</button></div>
+      </form>
+    </section>
+    <section class="page mall-wrap stack" data-page="ship-list" data-ui="page" hidden>
+      <h2>待发货</h2>
+      <form class="query" data-ui="query"><label class="mall-field">订单号<input class="w-200" value="MOCK-1001"></label><button class="mall-btn" type="button">查询</button></form>
+      <table class="sheet"><thead><tr><th>订单</th><th>收件</th><th>金额</th><th>操作</th></tr></thead><tbody><tr><td>MOCK-1001</td><td>Ada · 12 King Street</td><td>USD 34.00</td><td><button class="mall-btn" type="button" data-go="ship">填写运单</button></td></tr></tbody></table>
+    </section>
+    <section class="page mall-wrap stack" data-page="ship" data-ui="page" hidden>
+      <h2>发货 MOCK-1001</h2>
+      <form class="stack" data-ui="form"><label class="mall-field" data-ui="field">承运商<select class="w-200"><option>标准专线</option></select></label><label class="mall-field" data-ui="field">运单号<input class="w-200" value="WB1001"></label><button class="mall-btn" type="button" data-tell="已提交仓库" data-go="waybill">交给物流</button></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="settle" data-ui="page" hidden>
+      <h2>结算单</h2>
+      <table class="sheet"><thead><tr><th>订单</th><th>货款</th><th>佣金</th><th>状态</th></tr></thead><tbody><tr><td>MOCK-1001</td><td>USD 29.00</td><td>USD 2.90</td><td>待结算</td></tr></tbody></table>
+    </section>
+    <section class="page mall-wrap stack" data-page="case" data-ui="page" hidden>
+      <h2>售后审核 MOCK-1001</h2>
+      <article class="card stack"><p>原因：尺码不合适。金额 USD 34.00。</p>      <div class="toolbar"><button class="mall-btn" type="button" data-tell="已同意退货" data-go="return-receive">同意退货</button><button class="mall-btn danger" id="reject" type="button" data-tell="已拒绝" data-tone="error">拒绝</button></div></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="goods" data-ui="page" hidden>
+      <h2>商品</h2>
+      <form class="query span-row" data-ui="query"><label class="mall-field">名称<input class="w-200" value="帆布"></label><button class="mall-btn" type="button">查询</button><button class="mall-btn" type="button" data-go="listing">发布</button></form>
+      <table class="sheet span-row" data-ui="table"><thead><tr><th>商品</th><th>价格</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>帆布托特包</td><td>USD 29.00</td><td>在售</td><td><button class="mall-btn ghost" type="button" data-go="listing">编辑</button></td></tr></tbody></table>
+    </section>
+    <section class="page mall-wrap stack" data-page="promo" data-ui="page" hidden>
+      <h2>活动</h2>
+      <form class="query span-row" data-ui="query"><label class="mall-field">名称<input class="w-200"></label><label class="mall-field">开始<input class="w-200" type="date" value="2026-11-14"></label><button class="mall-btn" type="button" data-open="#coupon">新建</button></form>
+      <table class="sheet span-row"><thead><tr><th>活动</th><th>时间</th><th>状态</th></tr></thead><tbody><tr><td>满 49 减 5</td><td>11-14 至 11-30</td><td>进行中</td></tr></tbody></table>
+    </section>
+    <section class="page mall-wrap stack" data-page="shop-set" data-ui="page" hidden>
+      <h2>店铺设置</h2>
+      <form class="card form-grid span-row" data-ui="form" data-part="form-page"><label class="mall-field">店铺名<input value="北欧布艺"></label><label class="mall-field">发货地<select><option>本地仓</option></select></label><label class="mall-field span-2">公告<textarea>满 49 包邮</textarea></label><div class="span-2"><button class="mall-btn" type="button" data-tell="已保存">保存</button></div></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="join" data-ui="page" hidden>
+      <h2>入驻</h2>
+      <div class="stepper span-row" data-part="wizard"><span class="is-on">1 资质</span><span>2 店铺</span><span>3 结算</span></div>
+      <form class="card form-grid span-row" data-ui="form"><label class="mall-field">公司<input></label><label class="mall-field">地区<input value="EU"></label><div class="span-2 row"><span class="upload" data-part="upload">执照</span><span class="upload">证件</span></div><div class="span-2"><button class="mall-btn" type="button" data-tell="已提交">下一步</button></div></form>
+    </section>
+  </div>
+
+  <div data-process-panel="warehouse" hidden>
+    <div class="workbar mall-wrap"><b>仓储</b><button class="mall-btn ghost" type="button" data-go="inbound">入库</button><button class="mall-btn ghost" type="button" data-go="stock">库存</button><button class="mall-btn ghost" type="button" data-go="pick">拣货</button></div>
+    <section class="page mall-wrap stack" data-page="inbound" data-ui="page" data-part="work">
+      <h2>入库预报</h2>
+      <form class="query" data-ui="form"><label class="mall-field">ASN<input class="w-200" value="ASN-1001"></label><label class="mall-field">预计到仓<input class="w-200" type="date" value="2026-11-16"></label><button class="mall-btn" type="button" data-go="receive">去收货</button></form>
+      <table class="sheet"><thead><tr><th>预报</th><th>商品</th><th>数量</th><th>状态</th></tr></thead><tbody><tr><td>ASN-1001</td><td>帆布托特包</td><td>20</td><td>在途</td></tr></tbody></table>
+    </section>
+    <section class="page mall-wrap stack" data-page="receive" data-ui="page" hidden>
+      <h2>收货质检 ASN-1001</h2>
+      <article class="card stack"><p>预报 20 · 实收 20 · 良品 20 · 次品 0</p><button class="mall-btn" type="button" data-go="putaway">去上架</button></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="stock" data-ui="page" hidden>
+      <h2>库存</h2>
+      <form class="query" data-ui="query"><label class="mall-field">SKU<input class="w-200" placeholder="搜索"></label><button class="mall-btn" type="button">查询</button></form>
+      <table class="sheet"><thead><tr><th>商品</th><th>库位</th><th>可售</th><th>占用</th></tr></thead><tbody><tr><td>帆布托特包</td><td>A-01</td><td>20</td><td>1</td></tr><tr><td>轻便旅行袋</td><td>A-02</td><td>8</td><td>0</td></tr></tbody></table>
+      <button class="mall-btn" type="button" data-go="pick">拣货 MOCK-1001</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="pick" data-ui="page" hidden>
+      <h2>拣货打包 MOCK-1001</h2>
+      <ol class="timeline"><li>领取任务</li><li>A-01 拣帆布托特包 × 1</li><li>复核重量</li><li>出库交接</li></ol>
+      <button class="mall-btn" type="button" data-tell="已出库" data-go="waybill">交接物流</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="putaway" data-ui="page" hidden>
+      <h2>上架</h2>
+      <form class="card form-grid span-row" data-ui="form"><label class="mall-field">库位<input value="A-01"></label><label class="mall-field">数量<input value="20"></label><div class="span-2"><button class="mall-btn" type="button" data-tell="已上架" data-go="stock">确认上架</button></div></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="transfer" data-ui="page" hidden>
+      <h2>调拨</h2>
+      <form class="query span-row" data-ui="query"><label class="mall-field">自<input class="w-200" value="A-01"></label><label class="mall-field">至<input class="w-200" value="B-02"></label><button class="mall-btn" type="button" data-tell="已调拨">确认</button></form>
+      <table class="sheet span-row"><thead><tr><th>商品</th><th>数量</th><th>状态</th></tr></thead><tbody><tr><td>帆布托特包</td><td>4</td><td>待移</td></tr></tbody></table>
+    </section>
+  </div>
+
+  <div data-process-panel="logistics" hidden>
+    <div class="workbar mall-wrap"><b>物流</b><button class="mall-btn ghost" type="button" data-go="waybill">运单</button><button class="mall-btn ghost" type="button" data-go="trace">轨迹</button><button class="mall-btn ghost" type="button" data-go="exception">异常</button></div>
+    <section class="page mall-wrap stack" data-page="waybill" data-ui="page" data-part="work">
+      <h2>创建运单</h2>
+      <form class="query" data-ui="form"><label class="mall-field">订单<input class="w-200" value="MOCK-1001"></label><label class="mall-field">渠道<select class="w-200"><option>标准专线</option></select></label><button class="mall-btn" type="button" data-go="label">生成面单</button></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="label" data-ui="page" hidden>
+      <h2>面单 WB1001</h2>
+      <article class="card stack"><p>MOCK-1001</p><p>Ada · 12 King Street</p><p>帆布托特包 × 1</p><button class="mall-btn" type="button" data-tell="轨迹已更新" data-go="trace">揽收并更新轨迹</button></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="trace" data-ui="page" hidden>
+      <h2>轨迹 WB1001</h2>
+      <ol class="timeline"><li>揽收</li><li>干线</li><li>清关</li><li>派送</li><li>签收</li></ol>
+      <button class="mall-btn ghost" type="button" data-go="exception">登记异常</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="exception" data-ui="page" hidden>
+      <h2>异常件</h2>
+      <table class="sheet"><thead><tr><th>运单</th><th>订单</th><th>异常</th><th>操作</th></tr></thead><tbody><tr><td>WB1001</td><td>MOCK-1001</td><td>清关待补资料</td><td><button class="mall-btn" type="button" data-tell="已通知商家">通知商家</button></td></tr></tbody></table>
+      <div class="map span-row" data-part="map">整行高 280 · 轨迹地图</div>
+    </section>
+    <section class="page mall-wrap stack" data-page="handover" data-ui="page" hidden>
+      <h2>交接</h2>
+      <table class="sheet span-row"><thead><tr><th>运单</th><th>订单</th><th>件数</th></tr></thead><tbody><tr><td>WB1001</td><td>MOCK-1001</td><td>1</td></tr></tbody></table>
+      <button class="mall-btn" type="button" data-tell="已交接" data-go="trace">确认交接</button>
+    </section>
+  </div>
+
+  <div data-process-panel="service" hidden>
+    <section class="page mall-wrap stack" data-page="refund" data-ui="page" data-part="work">
+      <h2>申请售后 MOCK-1001</h2>
+      <form class="stack" data-ui="form">
+        <div class="toolbar"><button class="chip is-on" type="button">仅退款</button><button class="chip" type="button">退货退款</button></div>
+        <label class="mall-field" data-ui="field">原因<select class="w-200"><option>不想要了</option><option>质量问题</option><option>尺码不合适</option></select></label>
+        <label class="mall-field" data-ui="field">说明<textarea>尺码不合适</textarea></label>
+        <button class="mall-btn" id="apply" type="button" data-tell="已提交售后" data-go="return-ship">提交申请</button>
+      </form>
+    </section>
+    <section class="page mall-wrap stack" data-page="return-ship" data-ui="page" hidden>
+      <h2>退货物流</h2>
+      <form class="query" data-ui="form"><label class="mall-field">退货运单<input class="w-200" value="RT1001"></label><label class="mall-field">寄出日期<input class="w-200" type="date" value="2026-11-18"></label><button class="mall-btn" type="button" data-tell="已提交退货" data-go="return-receive">提交</button></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="return-receive" data-ui="page" hidden>
+      <h2>仓库收货 RT1001</h2>
+      <article class="card stack"><p>MOCK-1001 · 帆布托特包 · 良品</p><button class="mall-btn" type="button" data-tell="已确认退款" data-go="refund-done">确认退款 USD 34.00</button></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="refund-done" data-ui="page" hidden>
+      <h2>退款完成</h2>
+      <article class="card"><p>MOCK-1001 · USD 34.00 已退回原支付方式。</p></article>
+    </section>
+  </div>
+
+  <div data-process-panel="kit" hidden>
+    <section class="page mall-wrap stack" data-page="kit" data-ui="page">
+      <h2>常用组件</h2>
+      <form class="query" data-ui="query"><label class="mall-field" data-ui="field">名称<input class="w-200" placeholder="请输入"></label><label class="mall-field" data-ui="field">状态<select class="w-200"><option>全部</option><option>在售</option></select></label><label class="mall-field" data-ui="field">日期<input class="w-200" type="date"></label><button class="mall-btn" type="button">查询</button><button class="mall-btn ghost" type="button">重置</button></form>
+      <div data-tabs data-ui="tabs"><div class="tabs"><button class="is-on" type="button" data-tab="a">标签一</button><button type="button" data-tab="b">标签二</button></div><div data-tab-panel="a">第一个标签的内容。</div><div data-tab-panel="b" hidden>第二个标签的内容。</div></div>
+      <form class="stack" data-ui="form"><label class="mall-field" data-ui="field">备注<textarea placeholder="请输入"></textarea></label><div class="toolbar"><button class="mall-btn" type="button" data-tell="已保存">主要按钮</button><button class="mall-btn ghost" type="button">次要按钮</button><button class="mall-btn danger" type="button">危险按钮</button><button class="mall-btn ghost" type="button" data-open="#addr">打开弹窗</button></div></form>
+      <table class="sheet" data-ui="table"><thead><tr><th>名称</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>示例</td><td>在售</td><td><button class="mall-btn ghost" type="button">编辑</button></td></tr></tbody></table>
+      <div class="pager" data-ui="pagination"><span>共 1 条</span><button class="mall-btn" type="button">1</button></div>
+      <h2>占位</h2>
+      <p class="band span-row" data-span="band" data-part="band">整行 · 高 56</p>
+      <div class="metric-grid" data-span="quarter" data-part="metrics"><article class="card metric">指标一</article><article class="card metric">指标二</article><article class="card metric">指标三</article><article class="card metric">指标四</article></div>
+      <div class="pair"><article class="card">半行</article><article class="card">半行</article></div>
+      <img class="block" data-span="block" src="img/eu/product.svg" alt="" data-part="block">
+      <div class="chart span-row" data-span="chart" data-part="chart">整行 · 高 220 · 图表</div>
+      <div class="map span-row" data-span="map" data-part="map">整行 · 高 280 · 地图</div>
+      <div class="stepper span-row" data-span="row" data-part="wizard"><span class="is-on">1</span><span>2</span><span>3</span></div>
+      <div class="row"><span class="upload" data-span="block" data-part="upload">凭证</span><span class="upload">凭证</span></div>
+      <table class="sheet span-row" data-span="row" data-part="compare"><thead><tr><th></th><th>标准</th><th>快速</th></tr></thead><tbody><tr><td>时效</td><td>7 天</td><td>3 天</td></tr></tbody></table>
+      <div class="card chat span-row" data-span="chat" data-part="chat"><div><p>客服消息占满剩余高度。</p></div><form class="row"><input placeholder="输入"><button class="mall-btn" type="button">发送</button></form></div>
+      <div class="calendar span-row" data-span="row" data-part="calendar"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      <div class="audit span-row" data-span="band" data-part="audit"><span>待审核 3</span><button class="mall-btn" type="button" data-tell="已通过">通过</button><button class="mall-btn ghost" type="button" data-tell="已驳回">驳回</button></div>
+      <div class="toolbar"><button class="mall-btn ghost" type="button" data-go="login">登录</button><button class="mall-btn ghost" type="button" data-go="account">账户</button><button class="mall-btn ghost" type="button" data-go="help">帮助</button><button class="mall-btn ghost" type="button" data-go="search-empty">无结果</button><button class="mall-btn ghost" type="button" data-go="join">入驻</button><button class="mall-btn ghost" type="button" data-go="putaway">上架</button><button class="mall-btn ghost" type="button" data-go="transfer">调拨</button><button class="mall-btn ghost" type="button" data-go="handover">交接</button></div>
+    </section>
+  </div>
+    </div>
+    <footer class="mall-footer mall-wrap" data-part="footer"><div><b>帮助</b><p>尺码、支付、账户</p></div><div><b>配送</b><p>本地仓、直邮、时效</p></div><div><b>售后</b><p>退货、退款、保障</p></div><div><b>商家</b><p>入驻、结算、规则</p></div></footer>
+  </div>
+
+  <div id="addr" class="mask" data-ui="dialog" data-part="dialog" hidden>
+    <div class="dialog wide"><header><b>新增地址</b><button class="mall-btn ghost" type="button" data-close="#addr">关闭</button></header><div class="body form-grid"><label class="mall-field">收货人<input></label><label class="mall-field">电话<input></label><label class="mall-field">国家<input></label><label class="mall-field">城市<input></label><label class="mall-field span-2">详细地址<input></label><label class="mall-field span-2">备注<textarea></textarea></label></div><footer><button class="mall-btn ghost" type="button" data-close="#addr">取消</button><button class="mall-btn" type="button" data-close="#addr" data-tell="地址已保存">保存</button></footer></div>
+  </div>
+  <div id="size" class="mask" data-ui="dialog" hidden>
+    <div class="dialog"><header><b>尺码表</b><button class="mall-btn ghost" type="button" data-close="#size">关闭</button></header><div class="body"><table class="sheet"><thead><tr><th>尺码</th><th>肩宽</th><th>衣长</th></tr></thead><tbody><tr><td>M</td><td>44</td><td>68</td></tr><tr><td>L</td><td>46</td><td>70</td></tr></tbody></table></div></div>
+  </div>
+  <div id="coupon" class="mask" data-ui="dialog" hidden>
+    <div class="dialog"><header><b>选择优惠券</b><button class="mall-btn ghost" type="button" data-close="#coupon">关闭</button></header><div class="body"><button class="mall-btn" type="button" data-close="#coupon" data-tell="已使用满 49 减 5">满 49 减 5</button></div></div>
+  </div>
+  <div id="currency" class="mask" data-ui="dialog" hidden>
+    <div class="dialog"><header><b>币种与语言</b><button class="mall-btn ghost" type="button" data-close="#currency">关闭</button></header><div class="body toolbar"><button class="chip is-on" type="button">USD</button><button class="chip" type="button">EUR</button><button class="chip" type="button">IDR</button><button class="chip" type="button">English</button><button class="chip" type="button">العربية</button></div></div>
+  </div>
+  <p data-ui="message" hidden></p>
+  <script src="pc.js"></script>
+</body>
+</html>

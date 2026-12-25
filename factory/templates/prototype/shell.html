@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>原型</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body data-client="admin">
+  <div data-shell="body">
+    <aside data-shell="side">
+      <button type="button" data-client="admin" class="is-on">管理后台</button>
+      <button type="button" data-client="pc">PC Web</button>
+      <button type="button" data-client="app">APP</button>
+      <button type="button" data-client="h5">H5小程序</button>
+    </aside>
+    <aside data-shell="region" hidden></aside>
+    <div class="stage-wrap" data-frame="desktop">
+      <iframe id="stage" name="stage" title="原型"></iframe>
+    </div>
+  </div>
+  <script>
+    const first = { admin: "", pc: "", app: "", h5: "" }
+    const frames = { admin: "desktop", pc: "desktop", app: "phone", h5: "phone" }
+    const frame = document.getElementById("stage")
+    const regionBar = document.querySelector('[data-shell="region"]')
+    const regionButtons = [...regionBar.querySelectorAll("[data-region]")]
+    const regions = regionButtons.map((button) => button.dataset.region)
+    const picked = regionBar.querySelector(".is-on") || regionButtons[0]
+    let region = picked ? picked.dataset.region : ""
+    function paintRegion() {
+      for (const button of regionBar.querySelectorAll("[data-region]")) {
+        button.classList.toggle("is-on", button.dataset.region === region)
+      }
+    }
+    function sendRegion() {
+      if (!region || !frame.contentWindow) return
+      frame.contentWindow.postMessage({ type: "region", region: region }, "*")
+    }
+    function show(client) {
+      document.body.dataset.client = client
+      document.querySelector(".stage-wrap").dataset.frame = frames[client]
+      for (const button of document.querySelectorAll('[data-shell="side"] [data-client]')) {
+        button.classList.toggle("is-on", button.dataset.client === client)
+      }
+      const useRegion = client !== "admin" && regions.length > 1
+      regionBar.hidden = !useRegion
+      const src = first[client]
+      if (src) {
+        frame.removeAttribute("srcdoc")
+        frame.src = src
+      } else {
+        frame.removeAttribute("src")
+        frame.srcdoc = '<p data-empty>本次无此端</p>'
+      }
+    }
+    for (const button of document.querySelectorAll('[data-shell="side"] [data-client]')) {
+      button.addEventListener("click", () => show(button.dataset.client))
+    }
+    regionBar.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-region]")
+      if (!button) return
+      region = button.dataset.region
+      paintRegion()
+      sendRegion()
+    })
+    frame.addEventListener("load", sendRegion)
+    show(document.body.dataset.client || "admin")
+  </script>
+</body>
+</html>

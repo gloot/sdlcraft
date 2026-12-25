@@ -1,0 +1,24 @@
+<!-- 与 gallery.html 中 data-process-panel=service 一致。不含外壳，外壳在 shell.html。生成时放进 data-shell="content"。 -->
+<div data-process-panel="service" hidden>
+    <section class="page mall-wrap stack" data-page="refund" data-ui="page" data-part="work">
+      <h2>申请售后 MOCK-1001</h2>
+      <form class="stack" data-ui="form">
+        <div class="toolbar"><button class="chip is-on" type="button">仅退款</button><button class="chip" type="button">退货退款</button></div>
+        <label class="mall-field" data-ui="field">原因<select class="w-200"><option>不想要了</option><option>质量问题</option><option>尺码不合适</option></select></label>
+        <label class="mall-field" data-ui="field">说明<textarea>尺码不合适</textarea></label>
+        <button class="mall-btn" id="apply" type="button" data-tell="已提交售后" data-go="return-ship">提交申请</button>
+      </form>
+    </section>
+    <section class="page mall-wrap stack" data-page="return-ship" data-ui="page" hidden>
+      <h2>退货物流</h2>
+      <form class="query" data-ui="form"><label class="mall-field">退货运单<input class="w-200" value="RT1001"></label><label class="mall-field">寄出日期<input class="w-200" type="date" value="2026-11-18"></label><button class="mall-btn" type="button" data-tell="已提交退货" data-go="return-receive">提交</button></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="return-receive" data-ui="page" hidden>
+      <h2>仓库收货 RT1001</h2>
+      <article class="card stack"><p>MOCK-1001 · 帆布托特包 · 良品</p><button class="mall-btn" type="button" data-tell="已确认退款" data-go="refund-done">确认退款 USD 34.00</button></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="refund-done" data-ui="page" hidden>
+      <h2>退款完成</h2>
+      <article class="card"><p>MOCK-1001 · USD 34.00 已退回原支付方式。</p></article>
+    </section>
+  </div>

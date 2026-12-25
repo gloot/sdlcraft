@@ -1,0 +1,133 @@
+version: "1.0"
+name: AI工厂
+pointer: openspec/current-track.yaml
+phase_state: openspec/{track}/state/current-phase.yaml
+resume: openspec/{track}/state/resume.md
+single_active_track: true
+# 只限制大方向上材料判断不了的提问，如行业、端、地区和会改掉已纳入闭环的岔路。不限制功能下钻。未问到的大方向按已选答案关联、最推荐且合规写上。人的界面步骤要少，业务组成不因此写薄。
+gap_question_limit: 20
+
+phases:
+  - id: discovery
+    agent: product-manager
+    skill: requirement-discovery
+    input:
+      - openspec/{track}/requirements/raw-requirement.md
+    output:
+      - openspec/{track}/requirements/discovery.md
+      - openspec/{track}/requirements/checklist.md
+      - openspec/{track}/requirements/clarification.md
+      - openspec/{track}/requirements/requirement-spec.md
+      - openspec/{track}/requirements/user-stories.md
+      - openspec/{track}/requirements/review.md
+    approval: requirement
+
+  - id: design
+    agent: architect
+    skill: solution-design
+    input:
+      - openspec/{track}/requirements/requirement-spec.md
+      - openspec/{track}/requirements/user-stories.md
+      - openspec/{track}/requirements/clarification.md
+      - openspec/{track}/requirements/discovery.md
+    output:
+      - openspec/{track}/design/modules.md
+      - openspec/{track}/design/data-model.md
+      - openspec/{track}/design/database.md
+      - openspec/{track}/design/migration.md
+      - openspec/{track}/design/openapi.yaml
+      - openspec/{track}/design/ui-spec.md
+      - openspec/{track}/design/coverage.md
+    approval: design
+
+  - id: prototype
+    agent: frontend-designer
+    skill: prototype
+    input:
+      - openspec/{track}/requirements/requirement-spec.md
+      - openspec/{track}/requirements/user-stories.md
+      - openspec/{track}/design/ui-spec.md
+      - openspec/{track}/design/modules.md
+      - openspec/{track}/design/data-model.md
+      - openspec/{track}/design/openapi.yaml
+    output:
+      - openspec/{track}/prototype/index.md
+
+  - id: task-plan
+    agent: main
+    skill: task-planning
+    input:
+      - openspec/{track}/requirements/requirement-spec.md
+      - openspec/{track}/requirements/user-stories.md
+      - openspec/{track}/design/coverage.md
+      - openspec/{track}/design/openapi.yaml
+      - openspec/{track}/design/ui-spec.md
+      - openspec/{track}/design/data-model.md
+      - openspec/{track}/prototype/index.md
+    output:
+      - openspec/{track}/tasks/task-plan.md
+      - openspec/{track}/tasks/current-task.md
+    approval: task_plan
+
+  - id: implement
+    agent: fullstack-developer
+    skill: implementation
+    loop: task
+    input:
+      - openspec/{track}/tasks/current-task.md
+      - openspec/{track}/tasks/task_detail_{task}.md
+    output:
+      - openspec/{track}/state/runtime.md
+
+  - id: test
+    agent: tester
+    skill: testing
+    loop: task
+    input:
+      - openspec/{track}/state/runtime.md
+      - openspec/{track}/tasks/current-task.md
+      - openspec/{track}/tasks/task_detail_{task}.md
+    output:
+      - openspec/{track}/tasks/test_result_{task}.md
+
+  - id: code-review
+    agent: code-reviewer
+    skill: code-review
+    input:
+      - openspec/{track}/tasks/task-plan.md
+      - openspec/{track}/tasks/test_result_{task}.md
+    output:
+      - openspec/{track}/tasks/code-review.md
+
+  - id: release
+    agent: main
+    skill: release
+    input:
+      - openspec/{track}/tasks/code-review.md
+    output:
+      - openspec/{track}/tasks/release.md
+
+  - id: integrate
+    agent: main
+    skill: integrate
+    when: all_module_tracks_tested
+    input:
+      - openspec/program.yaml
+    output:
+      - openspec/{track}/design/coverage.md
+      - openspec/{track}/tasks/task-plan.md
+
+task_loop:
+  order:
+    - implement
+    - test
+    - task-gate
+  between_tasks: serial
+  within_task: frontend_and_backend_together
+  next_phase_when: all_tasks_passed
+  blocked_is_not_skip: true
+  continue_when: no_user_approval_and_no_user_precondition
+  agents_required: true
+  test_findings_must_be_fixed: true
+  schema_fix_requires_script: true
+  stop_must_state_reason_and_next_action: true

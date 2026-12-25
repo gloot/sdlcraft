@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      { "command": "node factory/hooks/cursor-hook.mjs sessionStart", "timeout": 20 }
+    ],
+    "beforeSubmitPrompt": [
+      { "command": "node factory/hooks/cursor-hook.mjs beforeSubmitPrompt", "timeout": 20 }
+    ],
+    "preCompact": [
+      { "command": "node factory/hooks/cursor-hook.mjs preCompact", "timeout": 20 }
+    ],
+    "stop": [
+      { "command": "node factory/hooks/cursor-hook.mjs stop", "timeout": 20, "loop_limit": 3 }
+    ],
+    "subagentStart": [
+      { "command": "node factory/hooks/cursor-hook.mjs subagentStart", "timeout": 20 }
+    ],
+    "subagentStop": [
+      { "command": "node factory/hooks/cursor-hook.mjs subagentStop", "timeout": 20, "loop_limit": 1 }
+    ],
+    "preToolUse": [
+      { "command": "node factory/hooks/cursor-hook.mjs preToolUse", "timeout": 20 }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "node factory/hooks/cursor-hook.mjs beforeShellExecution",
+        "timeout": 20,
+        "failClosed": true,
+        "matcher": "git\\s+(commit|push)|gh\\s+pr\\s+(create|merge)|/api/v1/repos/\\S+/pulls"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+html[data-region="me"] {
+  direction: rtl;
+  --app-bg: #faf6ef;
+  --app-ink: #44403c;
+  --app-primary: #92400e;
+  --app-accent: #a16207;
+  --app-card: #fff;
+  --app-line: #e7d7b8;
+  --app-radius: 12px;
+  --app-space: 8px;
+  --app-gap: 6px;
+  --app-label: 4px;
+  --app-muted: #78716c;
+  --app-was: #a8a29e;
+  --app-danger: #b91c1c;
+  --app-ok-bg: #ecfdf5;
+  --app-ok-ink: #047857;
+  --app-err-bg: #fef2f2;
+  --app-name: #faf6ef;
+}

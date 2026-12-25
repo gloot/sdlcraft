@@ -1,0 +1,3 @@
+- insert:
+    - id: ai-factory
+      name: ./src/index.js

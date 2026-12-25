@@ -1,0 +1,25 @@
+<!-- 与 gallery.html 中 data-process-panel=kit 一致。不含外壳，外壳在 shell.html。生成时放进 data-shell="content"。 -->
+<div data-process-panel="kit" hidden>
+    <section class="page mall-wrap stack" data-page="kit" data-ui="page">
+      <h2>常用组件</h2>
+      <form class="query" data-ui="query"><label class="mall-field" data-ui="field">名称<input class="w-200" placeholder="请输入"></label><label class="mall-field" data-ui="field">状态<select class="w-200"><option>全部</option><option>在售</option></select></label><label class="mall-field" data-ui="field">日期<input class="w-200" type="date"></label><button class="mall-btn" type="button">查询</button><button class="mall-btn ghost" type="button">重置</button></form>
+      <div data-tabs data-ui="tabs"><div class="tabs"><button class="is-on" type="button" data-tab="a">标签一</button><button type="button" data-tab="b">标签二</button></div><div data-tab-panel="a">第一个标签的内容。</div><div data-tab-panel="b" hidden>第二个标签的内容。</div></div>
+      <form class="stack" data-ui="form"><label class="mall-field" data-ui="field">备注<textarea placeholder="请输入"></textarea></label><div class="toolbar"><button class="mall-btn" type="button" data-tell="已保存">主要按钮</button><button class="mall-btn ghost" type="button">次要按钮</button><button class="mall-btn danger" type="button">危险按钮</button><button class="mall-btn ghost" type="button" data-open="#addr">打开弹窗</button></div></form>
+      <table class="sheet" data-ui="table"><thead><tr><th>名称</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>示例</td><td>在售</td><td><button class="mall-btn ghost" type="button">编辑</button></td></tr></tbody></table>
+      <div class="pager" data-ui="pagination"><span>共 1 条</span><button class="mall-btn" type="button">1</button></div>
+      <h2>占位</h2>
+      <p class="band span-row" data-span="band" data-part="band">整行 · 高 56</p>
+      <div class="metric-grid" data-span="quarter" data-part="metrics"><article class="card metric">指标一</article><article class="card metric">指标二</article><article class="card metric">指标三</article><article class="card metric">指标四</article></div>
+      <div class="pair"><article class="card">半行</article><article class="card">半行</article></div>
+      <img class="block" data-span="block" src="img/eu/product.svg" alt="" data-part="block">
+      <div class="chart span-row" data-span="chart" data-part="chart">整行 · 高 220 · 图表</div>
+      <div class="map span-row" data-span="map" data-part="map">整行 · 高 280 · 地图</div>
+      <div class="stepper span-row" data-span="row" data-part="wizard"><span class="is-on">1</span><span>2</span><span>3</span></div>
+      <div class="row"><span class="upload" data-span="block" data-part="upload">凭证</span><span class="upload">凭证</span></div>
+      <table class="sheet span-row" data-span="row" data-part="compare"><thead><tr><th></th><th>标准</th><th>快速</th></tr></thead><tbody><tr><td>时效</td><td>7 天</td><td>3 天</td></tr></tbody></table>
+      <div class="card chat span-row" data-span="chat" data-part="chat"><div><p>客服消息占满剩余高度。</p></div><form class="row"><input placeholder="输入"><button class="mall-btn" type="button">发送</button></form></div>
+      <div class="calendar span-row" data-span="row" data-part="calendar"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      <div class="audit span-row" data-span="band" data-part="audit"><span>待审核 3</span><button class="mall-btn" type="button" data-tell="已通过">通过</button><button class="mall-btn ghost" type="button" data-tell="已驳回">驳回</button></div>
+      <div class="toolbar"><button class="mall-btn ghost" type="button" data-go="login">登录</button><button class="mall-btn ghost" type="button" data-go="account">账户</button><button class="mall-btn ghost" type="button" data-go="help">帮助</button><button class="mall-btn ghost" type="button" data-go="search-empty">无结果</button><button class="mall-btn ghost" type="button" data-go="join">入驻</button><button class="mall-btn ghost" type="button" data-go="putaway">上架</button><button class="mall-btn ghost" type="button" data-go="transfer">调拨</button><button class="mall-btn ghost" type="button" data-go="handover">交接</button></div>
+    </section>
+  </div>

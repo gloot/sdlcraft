@@ -1,0 +1,27 @@
+<!-- 与 gallery.html 中 data-process-panel=logistics 一致。不含外壳，外壳在 shell.html。生成时放进 data-shell="content"。 -->
+<div data-process-panel="logistics" hidden>
+    <div class="workbar mall-wrap"><b>物流</b><button class="mall-btn ghost" type="button" data-go="waybill">运单</button><button class="mall-btn ghost" type="button" data-go="trace">轨迹</button><button class="mall-btn ghost" type="button" data-go="exception">异常</button></div>
+    <section class="page mall-wrap stack" data-page="waybill" data-ui="page" data-part="work">
+      <h2>创建运单</h2>
+      <form class="query" data-ui="form"><label class="mall-field">订单<input class="w-200" value="MOCK-1001"></label><label class="mall-field">渠道<select class="w-200"><option>标准专线</option></select></label><button class="mall-btn" type="button" data-go="label">生成面单</button></form>
+    </section>
+    <section class="page mall-wrap stack" data-page="label" data-ui="page" hidden>
+      <h2>面单 WB1001</h2>
+      <article class="card stack"><p>MOCK-1001</p><p>Ada · 12 King Street</p><p>帆布托特包 × 1</p><button class="mall-btn" type="button" data-tell="轨迹已更新" data-go="trace">揽收并更新轨迹</button></article>
+    </section>
+    <section class="page mall-wrap stack" data-page="trace" data-ui="page" hidden>
+      <h2>轨迹 WB1001</h2>
+      <ol class="timeline"><li>揽收</li><li>干线</li><li>清关</li><li>派送</li><li>签收</li></ol>
+      <button class="mall-btn ghost" type="button" data-go="exception">登记异常</button>
+    </section>
+    <section class="page mall-wrap stack" data-page="exception" data-ui="page" hidden>
+      <h2>异常件</h2>
+      <table class="sheet"><thead><tr><th>运单</th><th>订单</th><th>异常</th><th>操作</th></tr></thead><tbody><tr><td>WB1001</td><td>MOCK-1001</td><td>清关待补资料</td><td><button class="mall-btn" type="button" data-tell="已通知商家">通知商家</button></td></tr></tbody></table>
+      <div class="map span-row" data-part="map">整行高 280 · 轨迹地图</div>
+    </section>
+    <section class="page mall-wrap stack" data-page="handover" data-ui="page" hidden>
+      <h2>交接</h2>
+      <table class="sheet span-row"><thead><tr><th>运单</th><th>订单</th><th>件数</th></tr></thead><tbody><tr><td>WB1001</td><td>MOCK-1001</td><td>1</td></tr></tbody></table>
+      <button class="mall-btn" type="button" data-tell="已交接" data-go="trace">确认交接</button>
+    </section>
+  </div>

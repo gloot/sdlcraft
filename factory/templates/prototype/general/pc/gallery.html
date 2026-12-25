@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-client="pc">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通用 PC 原型</title>
+  <link rel="stylesheet" href="general.css">
+</head>
+<body>
+  <p class="toast" data-ui="message" hidden>已保存</p>
+  <section class="login-page" data-page="login" data-nav="replace">
+    <form class="card login-card" data-ui="form" data-submit="form">
+      <h1>登录</h1>
+      <p class="lead">MOCK · 使用手机号进入</p>
+      <label class="field" data-ui="field"><span>手机号</span><input value="13800000000"></label>
+      <label class="field" data-ui="field"><span>验证码</span><input value="123456"></label>
+      <button class="btn primary" data-ui="button" data-intent="primary" type="submit">登录</button>
+    </form>
+  </section>
+  <div data-app hidden>
+    <header class="top" data-part="header">
+      <div class="brand">通用应用<span class="mock">MOCK</span></div>
+      <button type="button" data-go="login">退出</button>
+    </header>
+    <div class="shell">
+      <nav class="side" data-part="sidebar">
+        <button type="button" data-go="form" class="on">表单</button>
+        <button type="button" data-go="list">列表</button>
+        <button type="button" data-go="empty">空态</button>
+        <button type="button" data-go="stats">统计</button>
+      </nav>
+      <main class="main">
+        <div class="wrap">
+          <section data-page="form" data-ui="page" data-state="ready" data-part="form-page">
+            <h1>分组表单</h1>
+            <p class="lead">短字段一行两项。长输入和文本域占满一行。</p>
+            <form class="card" data-ui="form">
+              <div class="form-grid">
+                <label class="field" data-ui="field"><span>名称</span><input value="示例名称"></label>
+                <label class="field" data-ui="field"><span>类别</span><select><option>甲</option><option>乙</option></select></label>
+                <label class="field" data-ui="field"><span>编号</span><input value="A-001"></label>
+                <label class="field" data-ui="field"><span>日期</span><input value="2026-03-01"></label>
+                <label class="field span-2" data-ui="field" data-span="row"><span>地址</span><input value="上海市徐汇区示例路 1 号"></label>
+                <label class="field span-2" data-ui="field" data-span="row"><span>说明</span><textarea>补充说明写在这里。</textarea></label>
+              </div>
+              <div class="actions"><button class="btn" data-ui="button" type="button" data-save>存草稿</button><button class="btn primary" data-ui="button" data-intent="primary" type="button" data-save>提交</button></div>
+            </form>
+          </section>
+          <section data-page="list" data-ui="page" hidden>
+            <div class="toolbar" data-ui="toolbar">
+              <div><h1>记录列表</h1><p class="lead">筛选在表格上方。</p></div>
+              <button class="btn primary" data-ui="button" data-intent="primary" type="button" data-open="add-dialog">新增</button>
+            </div>
+            <form class="filter" data-ui="query" data-part="filter">
+              <select data-ui="field"><option>全部类别</option><option>甲</option></select>
+              <input data-ui="field" value="" placeholder="名称">
+              <button class="btn" data-ui="button" type="button">查询</button>
+            </form>
+            <div class="card">
+              <table data-ui="table" data-part="table">
+                <thead><tr><th>名称</th><th>类别</th><th>日期</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td>示例一</td><td>甲</td><td>2026-03-01</td><td>已提交</td></tr>
+                  <tr><td>示例二</td><td>乙</td><td>2026-02-11</td><td>草稿</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+          <section data-page="empty" data-ui="page" data-state="empty" hidden>
+            <h1>无记录</h1>
+            <div class="card"><p class="empty" data-ui="empty" data-part="empty">还没有记录</p></div>
+          </section>
+          <section data-page="stats" data-ui="page" hidden>
+            <h1>统计</h1>
+            <p class="lead">只统计当前登录人。</p>
+            <div class="metrics" data-span="quarter">
+              <div class="metric"><span>类目</span><b>4</b></div>
+              <div class="metric"><span>已提交</span><b>1</b></div>
+              <div class="metric"><span>草稿</span><b>2</b></div>
+              <div class="metric"><span>条目</span><b>3</b></div>
+            </div>
+            <div class="card" data-span="row">
+              <div class="stat-row"><span>表单</span><div class="bar"><i class="w-100"></i></div><span>100%</span></div>
+              <div class="stat-row"><span>列表</span><div class="bar"><i class="w-70"></i></div><span>2 条</span></div>
+              <div class="stat-row"><span>其他</span><div class="bar"><i class="w-40"></i></div><span>1 条</span></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer class="foot" data-part="footer"><span>通用模板</span><span>数据为演示</span></footer>
+  </div>
+  <div class="mask" id="add-dialog" data-part="dialog" hidden>
+    <form class="dialog" data-ui="dialog">
+      <h2>新增记录</h2>
+      <div class="form-grid">
+        <label class="field" data-ui="field"><span>类别</span><select><option>甲</option><option>乙</option></select></label>
+        <label class="field" data-ui="field"><span>日期</span><input value="2026-03-18"></label>
+        <label class="field span-2" data-ui="field"><span>名称</span><input placeholder="记录名称"></label>
+        <label class="field span-2" data-ui="field"><span>说明</span><textarea placeholder="补充说明"></textarea></label>
+      </div>
+      <div class="actions"><button class="btn" data-ui="button" type="button" data-close>取消</button><button class="btn primary" data-ui="button" data-intent="primary" type="button" data-close data-save>保存</button></div>
+    </form>
+  </div>
+  <script src="pc.js"></script>
+</body>
+</html>

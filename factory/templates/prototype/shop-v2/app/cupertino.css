@@ -1,0 +1,9 @@
+/* 只改外形。页面结构仍由 material.css 决定。 */
+html[data-skin="cupertino"] {
+  --app-font: -apple-system, "Segoe UI", sans-serif;
+  --app-radius: 10px;
+  --app-primary: #007aff;
+}
+html[data-skin="cupertino"] .btn { border-radius: 24px; }
+html[data-skin="cupertino"] .bar,
+html[data-skin="cupertino"] .tabbar { background: rgba(255, 255, 255, .92); }

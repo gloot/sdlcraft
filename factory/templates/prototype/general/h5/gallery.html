@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-client="h5">
+<head>
+  <meta charset="utf-8">
+  <title>通用小程序原型</title>
+  <link rel="stylesheet" href="general.css">
+</head>
+<body>
+  <div class="phone">
+    <p class="toast" data-ui="message" hidden>已保存</p>
+    <section class="login" data-page="login" data-nav="push">
+      <header class="nav" data-part="header"><span></span><b>登录</b><span class="capsule" data-part="capsule"><i></i><em></em></span></header>
+      <label class="field" data-ui="field"><span>手机号</span><input value="13800000000"></label>
+      <label class="field" data-ui="field"><span>验证码</span><input value="123456"></label>
+      <div class="dock"><button class="btn" data-ui="button" data-intent="primary" type="button" data-go="home">登录</button></div>
+    </section>
+    <div data-app hidden>
+      <header class="nav" data-part="header">
+        <button type="button" data-back hidden>返回</button>
+        <button type="button" data-forward>前进</button>
+        <b data-title>类目</b>
+        <span class="capsule" data-part="capsule"><i></i><em></em></span>
+      </header>
+      <div class="stage">
+        <section data-page="home" data-ui="page" data-nav="tab">
+          <div class="pad"><h1>类目</h1><p class="lead">MOCK · 底栏保留</p></div>
+          <div data-part="list">
+            <button type="button" data-ui="list" data-go="form">分组表单</button>
+            <button type="button" data-ui="list" data-go="records">记录列表</button>
+            <button type="button" data-ui="list" data-go="empty">空态</button>
+          </div>
+        </section>
+        <section data-page="form" data-ui="page" data-nav="push" data-part="form-page" hidden>
+          <form data-ui="form">
+            <label class="field" data-ui="field"><span>名称</span><input value="示例名称"></label>
+            <label class="field" data-ui="field"><span>类别</span><select><option>甲</option><option>乙</option></select></label>
+            <label class="field" data-ui="field"><span>说明</span><textarea>补充说明。</textarea></label>
+          </form>
+        </section>
+        <section data-page="records" data-ui="page" data-nav="push" hidden>
+          <div data-part="list">
+            <div class="row" data-ui="list"><span>示例一 · 甲</span><span>已提交</span></div>
+            <div class="row" data-ui="list"><span>示例二 · 乙</span><span>草稿</span></div>
+          </div>
+        </section>
+        <section data-page="empty" data-ui="page" data-state="empty" data-nav="push" hidden>
+          <p class="empty" data-ui="empty" data-part="empty">还没有记录</p>
+        </section>
+        <section data-page="stats" data-ui="page" data-nav="tab" hidden>
+          <div class="pad">
+            <div class="metrics">
+              <div class="metric"><span>已提交</span><b>1</b></div>
+              <div class="metric"><span>草稿</span><b>2</b></div>
+            </div>
+            <div data-span="row">
+              <span>表单</span><div class="barline"><i class="w-100"></i></div>
+              <span>列表</span><div class="barline"><i class="w-70"></i></div>
+              <span>其他</span><div class="barline"><i class="w-40"></i></div>
+            </div>
+          </div>
+        </section>
+        <section data-page="mine" data-ui="page" data-nav="tab" hidden>
+          <div class="pad">
+            <h1>我的</h1>
+            <button class="btn" data-ui="button" type="button" data-go="login">退出登录</button>
+          </div>
+        </section>
+      </div>
+      <div class="dock" data-dock hidden>
+        <button class="btn" data-ui="button" data-intent="primary" type="button" data-save>保存</button>
+      </div>
+      <nav class="tabbar" data-part="tabbar">
+        <button type="button" data-tab="home" class="on">类目</button>
+        <button type="button" data-tab="stats">统计</button>
+        <button type="button" data-tab="mine">我的</button>
+      </nav>
+    </div>
+  </div>
+  <script src="h5.js"></script>
+</body>
+</html>

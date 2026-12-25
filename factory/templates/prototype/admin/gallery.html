@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-client="admin" data-nav="replace">
+<head>
+  <meta charset="utf-8">
+  <title>管理后台</title>
+  <link rel="stylesheet" href="element-plus.2.7.6.css">
+  <link rel="stylesheet" href="font-awesome.4.7.0.min.css">
+  <link rel="stylesheet" href="layout.css">
+  <script src="tailwindcss.3.4.17.js"></script>
+  <script>tailwind.config = { corePlugins: { preflight: false } }</script>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="text/x-template" id="tpl">
+    <div>
+      <aside class="sidebar" data-part="sidebar">
+        <div class="logo"><img src="logo.png" alt=""><strong>若依管理系统</strong></div>
+        <el-menu :key="top" :default-active="sideActive" background-color="#304156" text-color="#bfcbd9" active-text-color="#409EFF" @select="openPage">
+          <el-menu-item v-for="item in sideItems" :key="item.id" :index="item.id">
+            <el-icon><component :is="item.icon" /></el-icon><span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu>
+      </aside>
+      <div class="main">
+        <header class="navbar" data-part="navbar">
+          <div class="hamburger"><el-icon><Fold /></el-icon></div>
+          <el-menu :key="top" class="topmenu-container" mode="horizontal" :default-active="top" :ellipsis="false" background-color="#545c64" text-color="#ffffff" active-text-color="#409EFF" @select="selectTop">
+            <el-menu-item v-for="item in tops" :key="item.id" :index="item.id">
+              <el-icon><component :is="item.icon" /></el-icon>{{ item.title }}
+            </el-menu-item>
+          </el-menu>
+        </header>
+        <div class="tags" data-part="tags">
+          <span v-for="tag in tags" :key="tag.id" class="tag" :class="{ 'is-on': page === tag.id }" @click="activateTag(tag)">
+            {{ tag.title }}<span class="tag-x" @click.stop="closeTag(tag)">×</span>
+          </span>
+        </div>
+        <div class="app-main">
+          <section v-show="page === 'post'" data-ui="page" data-layout="list">
+            <el-form data-part="query" data-ui="query" :model="query" ref="queryForm" :inline="true" label-width="70px">
+              <el-form-item label="岗位编码" prop="postCode" data-ui="field">
+                <el-input v-model="query.postCode" class="w-200" placeholder="请输入岗位编码" clearable></el-input>
+              </el-form-item>
+              <el-form-item label="岗位名称" prop="postName" data-ui="field">
+                <el-input v-model="query.postName" class="w-200" placeholder="请输入岗位名称" clearable></el-input>
+              </el-form-item>
+              <el-form-item label="状态" prop="status" data-ui="field">
+                <el-select v-model="query.status" class="w-200">
+                  <el-option label="正常" value="0"></el-option>
+                  <el-option label="停用" value="1"></el-option>
+                </el-select>
+              </el-form-item>
+              <el-form-item>
+                <el-button type="primary" icon="Search" data-ui="button" data-intent="primary" data-action="filter" @click="filterRows">查询</el-button>
+                <el-button icon="Refresh" data-ui="button" data-intent="default" data-action="filter" @click="resetRows">重置</el-button>
+              </el-form-item>
+            </el-form>
+            <el-row class="mb8" data-part="toolbar" data-ui="toolbar" :gutter="10">
+              <el-col :span="1.5"><el-button type="primary" plain icon="Plus" data-ui="button" data-intent="primary" data-action="open-dialog" @click="openDialog()">新增</el-button></el-col>
+              <el-col :span="1.5"><el-button type="success" plain icon="Edit" data-ui="button" data-intent="default" data-action="open-dialog" @click="openDialog(rows[0])">修改</el-button></el-col>
+              <el-col :span="1.5"><el-button plain icon="View" data-ui="button" data-intent="default" data-action="open-dialog" @click="openDialog(rows[0], true)">查看</el-button></el-col>
+              <el-col :span="1.5"><el-button type="danger" plain icon="Delete" data-ui="button" data-intent="danger" data-action="remove" :disabled="!picked">删除</el-button></el-col>
+              <el-col :span="1.5"><el-button type="warning" plain icon="Download" data-ui="button" data-intent="default" data-action="filter">导出</el-button></el-col>
+              <div class="toolbar-right">
+                <el-button circle icon="Search"></el-button>
+                <el-button circle icon="Refresh"></el-button>
+              </div>
+            </el-row>
+            <div class="list-body">
+            <el-table :data="rows" data-part="table" data-ui="table" @row-click="selectRow" :row-class-name="rowClass">
+              <el-table-column type="selection" width="55" align="center"></el-table-column>
+              <el-table-column label="岗位编号" prop="postId" align="center"></el-table-column>
+              <el-table-column label="岗位编码" prop="postCode" align="center"></el-table-column>
+              <el-table-column label="岗位名称" prop="postName" align="center"></el-table-column>
+              <el-table-column label="岗位排序" prop="postSort" align="center"></el-table-column>
+              <el-table-column label="状态" align="center">
+                <template #default="scope"><span :data-tone="scope.row.status === '0' ? '' : 'danger'">{{ scope.row.status === '0' ? '正常' : '停用' }}</span></template>
+              </el-table-column>
+              <el-table-column label="创建时间" prop="createTime" align="center"></el-table-column>
+              <el-table-column label="操作" align="center">
+                <template #default="scope">
+                  <el-button link type="primary" icon="Edit" data-ui="button" data-intent="text" @click.stop="openDialog(scope.row)">修改</el-button>
+                  <el-button link type="primary" icon="View" data-ui="button" data-intent="text" @click.stop="openDialog(scope.row, true)">查看</el-button>
+                  <el-button link type="primary" icon="Delete" data-ui="button" data-intent="text">删除</el-button>
+                </template>
+              </el-table-column>
+            </el-table>
+            </div>
+            <div data-part="pagination" data-ui="pagination">
+              <el-pagination background layout="total, sizes, prev, pager, next, jumper" :total="4"></el-pagination>
+            </div>
+            <p class="op-hint" data-ui="message" title="非实现界面" hidden></p>
+            <el-dialog v-model="open" :title="dialogTitle" width="680px" data-part="dialog" data-ui="dialog">
+              <el-form label-width="80px" class="form-grid" data-ui="form" :disabled="viewOnly">
+                <el-row :gutter="16">
+                  <el-col :span="12">
+                    <el-form-item label="岗位名称" data-ui="field">
+                      <el-input v-model="form.postName" placeholder="请输入岗位名称"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <el-form-item label="岗位编码" data-ui="field">
+                      <el-input v-model="form.postCode" placeholder="请输入编码名称"></el-input>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <el-form-item label="岗位顺序" data-ui="field">
+                      <el-input-number v-model="form.postSort" controls-position="right" :min="0"></el-input-number>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="12">
+                    <el-form-item label="岗位状态" data-ui="field">
+                      <el-radio-group v-model="form.status">
+                        <el-radio value="0">正常</el-radio>
+                        <el-radio value="1">停用</el-radio>
+                      </el-radio-group>
+                    </el-form-item>
+                  </el-col>
+                  <el-col :span="24">
+                    <el-form-item label="备注" data-ui="field">
+                      <el-input v-model="form.remark" type="textarea" placeholder="请输入内容"></el-input>
+                    </el-form-item>
+                  </el-col>
+                </el-row>
+              </el-form>
+              <template #footer>
+                <el-button type="primary" data-ui="button" data-intent="primary" @click="save">确 定</el-button>
+                <el-button @click="open = false">取 消</el-button>
+              </template>
+            </el-dialog>
+            <el-drawer v-model="detailOpen" title="详情" direction="rtl" size="320px" data-part="detail">
+              <p>{{ form.postName }}</p>
+              <p>{{ form.postCode }}</p>
+            </el-drawer>
+          </section>
+          <section v-show="page === 'form'" data-ui="page" data-layout="config">
+            <el-form label-width="80px" data-ui="form">
+              <el-row :gutter="16">
+                <el-col :span="12"><el-form-item label="名称" data-ui="field"><el-input placeholder="请输入名称"></el-input></el-form-item></el-col>
+                <el-col :span="12"><el-form-item label="日期" data-ui="field"><el-date-picker v-model="dateRange" type="daterange" value-format="YYYY-MM-DD" range-separator="-" start-placeholder="开始日期" end-placeholder="结束日期"></el-date-picker></el-form-item></el-col>
+                <el-col :span="12"><el-form-item label="状态" data-ui="field"><el-select placeholder="请选择"><el-option label="正常" value="0"></el-option></el-select></el-form-item></el-col>
+                <el-col :span="24">
+                  <el-form-item>
+                    <el-button type="primary" data-ui="button" data-intent="primary">主要按钮</el-button>
+                    <el-button data-ui="button" data-intent="default">默认按钮</el-button>
+                    <el-button type="success" plain data-ui="button" data-intent="default">成功</el-button>
+                    <el-button type="danger" plain data-ui="button" data-intent="danger">危险</el-button>
+                    <el-button link type="primary" data-ui="button" data-intent="text">文字按钮</el-button>
+                  </el-form-item>
+                </el-col>
+              </el-row>
+            </el-form>
+          </section>
+          <section v-show="page === 'record'" class="page-form" data-ui="page" data-layout="config" data-part="form-page" data-form="tab">
+            <el-card shadow="never">
+              <template #header>基本信息</template>
+              <el-form label-width="80px" class="form-grid" data-ui="form">
+                <el-row :gutter="16">
+                  <el-col :span="12"><el-form-item label="名称" data-ui="field"><el-input placeholder="请输入名称"></el-input></el-form-item></el-col>
+                  <el-col :span="12"><el-form-item label="编码" data-ui="field"><el-input placeholder="请输入编码"></el-input></el-form-item></el-col>
+                  <el-col :span="12"><el-form-item label="排序" data-ui="field"><el-input-number :min="0" controls-position="right"></el-input-number></el-form-item></el-col>
+                  <el-col :span="12"><el-form-item label="状态" data-ui="field"><el-select placeholder="请选择"><el-option label="正常" value="0"></el-option><el-option label="停用" value="1"></el-option></el-select></el-form-item></el-col>
+                </el-row>
+              </el-form>
+            </el-card>
+            <el-card shadow="never">
+              <template #header>补充说明</template>
+              <el-form label-width="80px" class="form-grid" data-ui="form">
+                <el-row :gutter="16">
+                  <el-col :span="12"><el-form-item label="日期" data-ui="field"><el-date-picker type="date" value-format="YYYY-MM-DD" placeholder="选择日期"></el-date-picker></el-form-item></el-col>
+                  <el-col :span="12"><el-form-item label="负责人" data-ui="field"><el-input placeholder="请输入负责人"></el-input></el-form-item></el-col>
+                  <el-col :span="12"><el-form-item label="说明" data-ui="field"><el-input type="textarea" placeholder="请输入内容"></el-input></el-form-item></el-col>
+                </el-row>
+              </el-form>
+            </el-card>
+            <div class="form-actions">
+              <el-button type="primary" data-ui="button" data-intent="primary" @click="savePage">保 存</el-button>
+              <el-button data-ui="button" data-intent="default">取 消</el-button>
+            </div>
+          </section>
+          <section v-show="page === 'board'" data-ui="page" data-layout="board" data-part="board">
+            <el-row :gutter="16">
+              <el-col :span="6"><el-card shadow="never" class="metric-card"><p>待发货</p><b>12</b></el-card></el-col>
+              <el-col :span="6"><el-card shadow="never" class="metric-card"><p>待审核</p><b>3</b></el-card></el-col>
+              <el-col :span="6"><el-card shadow="never" class="metric-card"><p>售后</p><b>2</b></el-card></el-col>
+              <el-col :span="6"><el-card shadow="never" class="metric-card"><p>今日成交</p><b>USD 860</b></el-card></el-col>
+            </el-row>
+            <div class="chart" data-span="chart" data-part="chart">近 7 日成交</div>
+            <el-table :data="rows" data-part="table" data-ui="table">
+              <el-table-column prop="postName" label="待办"></el-table-column>
+              <el-table-column prop="status" label="状态"></el-table-column>
+            </el-table>
+          </section>
+          <section v-show="page === 'audit'" data-ui="page" data-layout="list">
+            <el-form data-part="query" data-ui="query" :inline="true">
+              <el-form-item label="单号" data-ui="field"><el-input class="w-200" placeholder="请输入" clearable></el-input></el-form-item>
+              <el-form-item>
+                <el-button type="primary" data-ui="button" data-intent="primary" data-action="filter">查询</el-button>
+                <el-button data-ui="button" data-action="filter">重置</el-button>
+              </el-form-item>
+            </el-form>
+            <el-table :data="rows" data-part="table" data-ui="table">
+              <el-table-column prop="postCode" label="单号"></el-table-column>
+              <el-table-column prop="postName" label="事项"></el-table-column>
+              <el-table-column label="操作"><template #default><el-button link type="primary" @click.stop="openAudit">审核</el-button></template></el-table-column>
+            </el-table>
+            <el-dialog v-model="auditOpen" title="审核" width="680px" data-part="audit" data-ui="dialog">
+              <el-form label-width="80px" class="form-grid" data-ui="form">
+                <el-row :gutter="16">
+                  <el-col :span="12"><el-form-item label="结果" data-ui="field"><el-radio-group><el-radio value="1">通过</el-radio><el-radio value="0">驳回</el-radio></el-radio-group></el-form-item></el-col>
+                  <el-col :span="24"><el-form-item label="原因" data-ui="field"><el-input type="textarea" placeholder="驳回时填写"></el-input></el-form-item></el-col>
+                </el-row>
+              </el-form>
+              <template #footer>
+                <el-button type="primary" data-ui="button" data-intent="primary" @click="savePage">确 定</el-button>
+                <el-button @click="auditOpen = false">取 消</el-button>
+              </template>
+            </el-dialog>
+          </section>
+          <section v-show="page === 'split'" data-ui="page" data-layout="split" class="split">
+            <div data-part="index">
+              <el-form data-ui="query">
+                <el-row :gutter="16">
+                  <el-col :span="24"><el-form-item label="索引"><el-input placeholder="过滤索引" clearable></el-input></el-form-item></el-col>
+                </el-row>
+              </el-form>
+              <el-tree :data="indexTree" data-part="tree" @node-click="showDetail"></el-tree>
+            </div>
+            <div data-part="main">
+              <el-form data-ui="query">
+                <el-row :gutter="16">
+                  <el-col :span="24"><el-form-item label="名称"><el-input placeholder="过滤右侧" clearable></el-input></el-form-item></el-col>
+                </el-row>
+              </el-form>
+              <el-table :data="rows" data-ui="table">
+                <el-table-column prop="postName" label="名称"></el-table-column>
+                <el-table-column prop="postCode" label="编码"></el-table-column>
+              </el-table>
+            </div>
+          </section>
+          <section v-show="page === 'triple'" data-ui="page" data-layout="triple" class="triple">
+            <div data-part="index">
+              <el-tree :data="indexTree" @node-click="showDetail"></el-tree>
+            </div>
+            <div data-part="main">
+              <el-table :data="rows" data-ui="table">
+                <el-table-column prop="postName" label="名称"></el-table-column>
+              </el-table>
+            </div>
+            <div data-part="side">
+              <el-form label-width="80px" data-ui="form">
+                <el-row :gutter="16">
+                  <el-col :span="24"><el-form-item label="名称"><el-input v-model="form.postName"></el-input></el-form-item></el-col>
+                </el-row>
+              </el-form>
+            </div>
+          </section>
+          <section v-show="page === 'empty'" data-ui="page" data-layout="list">
+            <el-empty description="暂无数据" data-ui="empty"></el-empty>
+            <el-result icon="warning" title="无权限" data-ui="result"></el-result>
+          </section>
+          <section v-show="page !== 'post' && page !== 'form' && page !== 'empty' && page !== 'record' && page !== 'board' && page !== 'audit' && page !== 'split' && page !== 'triple'" data-ui="page" data-layout="list">
+            <el-empty description="暂无数据" data-ui="empty"></el-empty>
+          </section>
+        </div>
+      </div>
+    </div>
+  </script>
+  <script src="vue.3.4.31.global.prod.js"></script>
+  <script src="element-plus.2.7.6.full.min.js"></script>
+  <script src="element-plus-icons.2.3.1.min.js"></script>
+  <script src="element-plus.2.7.6.zh-cn.min.js"></script>
+  <script src="admin.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

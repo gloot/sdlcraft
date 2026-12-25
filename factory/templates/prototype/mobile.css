@@ -1,0 +1,80 @@
+/* App 与小程序/H5 共用。按手机端选型：点击高度、弹性文字、地区留白。欧美留白更大，东南亚饱和度更高。 */
+html[data-client="app"],
+html[data-client="h5"] { background: #fafafa; color: #1c1b1f; }
+html[data-client="app"] [data-ui="page"],
+html[data-client="h5"] [data-ui="page"] { padding: 16px 16px 88px; }
+html[data-region="eu"][data-client="app"] [data-ui="page"],
+html[data-region="eu"][data-client="h5"] [data-ui="page"] { padding: 24px 24px 96px; }
+html[data-client="app"] [data-ui="page"] > p:first-of-type,
+html[data-client="h5"] [data-ui="page"] > p:first-of-type { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+html[data-client="app"] [data-ui="query"],
+html[data-client="h5"] [data-ui="query"] { display: flex; gap: 8px; margin-bottom: 12px; }
+html[data-client="app"] [data-ui="field"],
+html[data-client="h5"] [data-ui="field"] { flex: 1; display: flex; flex-direction: column; }
+html[data-client="app"] [data-ui="field"] input,
+html[data-client="h5"] [data-ui="field"] input,
+html[data-client="app"] [data-ui="field"] select,
+html[data-client="h5"] [data-ui="field"] select {
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  font: inherit;
+}
+html[data-client="app"] [data-ui="list"],
+html[data-client="h5"] [data-ui="list"] { margin: 0; padding: 0; list-style: none; }
+html[data-client="app"] [data-ui="list"] > li,
+html[data-client="h5"] [data-ui="list"] > li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  margin-bottom: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fff;
+}
+html[data-client="app"] img,
+html[data-client="h5"] img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; }
+html[data-client="app"] [data-ui="card"] img,
+html[data-client="h5"] [data-ui="card"] img { width: 100%; height: auto; aspect-ratio: 1; }
+html[data-client="app"] [data-ui="button"],
+html[data-client="h5"] [data-ui="button"] {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #6750a4;
+  color: #fff;
+  font: inherit;
+}
+html[data-region="sea"][data-client="app"] [data-ui="button"],
+html[data-region="sea"][data-client="h5"] [data-ui="button"] { background: #f97316; }
+html[data-region="eu"][data-client="app"] [data-ui="button"],
+html[data-region="eu"][data-client="h5"] [data-ui="button"] { background: #1c1b1f; }
+html[data-client="app"] [data-ui="button"][data-intent="default"],
+html[data-client="h5"] [data-ui="button"][data-intent="default"] { background: #ece6f0; color: #1c1b1f; }
+html[data-client="app"] .bottom-nav,
+html[data-client="h5"] .bottom-nav {
+  position: fixed;
+  z-index: 5;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 56px;
+  margin: 0;
+  padding: 0 8px;
+  background: #fff;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, .08);
+}
+html[data-client="app"] .bottom-nav a,
+html[data-client="h5"] .bottom-nav a { color: inherit; text-decoration: none; }
+html[data-client="app"] [data-ui="empty"],
+html[data-client="h5"] [data-ui="empty"],
+html[data-client="app"] [data-ui="result"],
+html[data-client="h5"] [data-ui="result"] { padding: 32px 8px; text-align: center; color: #79747e; }

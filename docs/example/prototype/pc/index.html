@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用户信息采集系统 · PC</title>
+  <link rel="stylesheet" href="general.css">
+</head>
+<body>
+  <section class="login-page" data-page="login">
+    <form class="card login-card" data-submit="profile">
+      <h1>用户信息采集系统</h1>
+      <p class="lead">使用手机号登录后填写个人资料</p>
+      <label class="field"><span class="req">手机号</span><input value="13800002618"></label>
+      <label class="field"><span class="req">验证码</span><input value="482913"></label>
+      <button class="btn primary" type="submit">登录</button>
+    </form>
+  </section>
+
+  <div data-app hidden>
+    <header class="top">
+      <div class="brand">用户信息采集系统<span>MOCK</span></div>
+      <div class="who">陈启明 · 华东理工大学<button type="button" data-go="login">退出</button></div>
+    </header>
+    <div class="shell">
+      <nav class="side">
+        <button type="button" data-go="profile" class="on">个人信息</button>
+        <button type="button" data-go="research">科研信息</button>
+        <button type="button" data-go="education">教育历程</button>
+        <button type="button" data-go="overseas">海外经历</button>
+        <button type="button" data-go="stats">统计</button>
+      </nav>
+      <main class="main">
+        <div class="wrap">
+          <section data-page="profile">
+            <h1>个人信息采集</h1>
+            <p class="lead">带 * 的为必填。短字段一行两项，长文本占满一行。</p>
+            <form class="card">
+              <div class="form-grid">
+                <label class="field"><span class="req">姓名</span><input value="陈启明"></label>
+                <label class="field"><span class="req">性别</span><select><option>男</option><option>女</option></select></label>
+                <label class="field"><span class="req">手机号</span><input value="13800002618"></label>
+                <label class="field"><span class="req">邮箱</span><input value="qmchen@example.edu.cn"></label>
+                <label class="field"><span class="req">所在单位</span><input value="华东理工大学"></label>
+                <label class="field"><span>职务</span><input value="副教授"></label>
+                <label class="field span-2"><span class="req">通讯地址</span><input value="上海市徐汇区梅陇路 130 号"></label>
+                <label class="field span-2"><span>个人简介</span><textarea>从事多孔催化材料研究，主持国家自然科学基金面上项目 1 项。</textarea></label>
+              </div>
+              <div class="actions"><button class="btn" type="button">存草稿</button><button class="btn primary" type="button">提交</button></div>
+            </form>
+          </section>
+
+          <section data-page="research" hidden>
+            <div class="toolbar">
+              <div><h1>个人科研信息采集</h1><p class="lead">论文、项目、专利分条登记。</p></div>
+              <button class="btn primary" type="button" data-open="research-dialog">新增</button>
+            </div>
+            <div class="card">
+              <table>
+                <thead><tr><th>类型</th><th>名称</th><th>年份</th><th>角色</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td>论文</td><td>多孔材料催化进展</td><td>2024</td><td>第一作者</td><td><span class="tag ok">已提交</span></td></tr>
+                  <tr><td>项目</td><td>国家自然科学基金面上项目</td><td>2023</td><td>负责人</td><td><span class="tag warn">草稿</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section data-page="education" hidden>
+            <div class="toolbar">
+              <div><h1>个人教育历程</h1><p class="lead">从最高学历往下填写。</p></div>
+              <button class="btn primary" type="button" data-open="edu-dialog">新增</button>
+            </div>
+            <div class="card">
+              <table>
+                <thead><tr><th>阶段</th><th>学校</th><th>专业</th><th>起止</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td>博士</td><td>复旦大学</td><td>化学</td><td>2012 – 2016</td><td><span class="tag ok">已提交</span></td></tr>
+                  <tr><td>硕士</td><td>浙江大学</td><td>应用化学</td><td>2009 – 2012</td><td><span class="tag ok">已提交</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section data-page="overseas" hidden>
+            <div class="toolbar">
+              <div><h1>个人海外经历</h1><p class="lead">访问、留学、工作各记一条。</p></div>
+              <button class="btn primary" type="button" data-open="over-dialog">新增</button>
+            </div>
+            <div class="card">
+              <table>
+                <thead><tr><th>国家或地区</th><th>机构</th><th>身份</th><th>起止</th><th>状态</th></tr></thead>
+                <tbody>
+                  <tr><td>美国</td><td>麻省理工学院</td><td>访问学者</td><td>2018 – 2019</td><td><span class="tag ok">已提交</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section data-page="stats" hidden>
+            <h1>统计</h1>
+            <p class="lead">只统计当前登录人的填写进度。</p>
+            <div class="metrics">
+              <div class="metric"><span>采集类目</span><b>4</b></div>
+              <div class="metric"><span>已提交</span><b>1</b></div>
+              <div class="metric"><span>草稿</span><b>3</b></div>
+              <div class="metric"><span>登记条目</span><b>5</b></div>
+            </div>
+            <div class="card">
+              <div class="stat-row"><span>个人信息</span><div class="bar"><i class="w-100"></i></div><span>100%</span></div>
+              <div class="stat-row"><span>科研信息</span><div class="bar"><i class="w-60"></i></div><span>2 条</span></div>
+              <div class="stat-row"><span>教育历程</span><div class="bar"><i class="w-80"></i></div><span>2 条</span></div>
+              <div class="stat-row"><span>海外经历</span><div class="bar"><i class="w-40"></i></div><span>1 条</span></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <footer class="foot"><span>原型示例 · 通用模板</span><span>数据为演示，不提交服务器</span></footer>
+  </div>
+
+  <div class="mask" id="research-dialog" hidden>
+    <form class="dialog">
+      <h2>新增科研信息</h2>
+      <div class="form-grid">
+        <label class="field"><span class="req">类型</span><select><option>论文</option><option>项目</option><option>专利</option></select></label>
+        <label class="field"><span class="req">年份</span><input value="2025"></label>
+        <label class="field span-2"><span class="req">名称</span><input placeholder="论文、项目或专利名称"></label>
+        <label class="field"><span class="req">角色</span><input placeholder="第一作者 / 负责人"></label>
+        <label class="field"><span>来源</span><input placeholder="期刊或资助机构"></label>
+        <label class="field span-2"><span>说明</span><textarea placeholder="补充成果说明"></textarea></label>
+      </div>
+      <div class="actions"><button class="btn" type="button" data-close>取消</button><button class="btn primary" type="button" data-close>保存</button></div>
+    </form>
+  </div>
+  <div class="mask" id="edu-dialog" hidden>
+    <form class="dialog">
+      <h2>新增教育经历</h2>
+      <div class="form-grid">
+        <label class="field"><span class="req">阶段</span><select><option>本科</option><option>硕士</option><option>博士</option></select></label>
+        <label class="field"><span class="req">学校</span><input placeholder="学校全称"></label>
+        <label class="field"><span class="req">专业</span><input placeholder="专业"></label>
+        <label class="field"><span class="req">起止年份</span><input placeholder="2012 – 2016"></label>
+      </div>
+      <div class="actions"><button class="btn" type="button" data-close>取消</button><button class="btn primary" type="button" data-close>保存</button></div>
+    </form>
+  </div>
+  <div class="mask" id="over-dialog" hidden>
+    <form class="dialog">
+      <h2>新增海外经历</h2>
+      <div class="form-grid">
+        <label class="field"><span class="req">国家或地区</span><input placeholder="美国"></label>
+        <label class="field"><span class="req">机构</span><input placeholder="学校或研究所"></label>
+        <label class="field"><span class="req">身份</span><input placeholder="访问学者"></label>
+        <label class="field"><span class="req">起止年份</span><input placeholder="2018 – 2019"></label>
+        <label class="field span-2"><span>内容</span><textarea placeholder="合作研究内容"></textarea></label>
+      </div>
+      <div class="actions"><button class="btn" type="button" data-close>取消</button><button class="btn primary" type="button" data-close>保存</button></div>
+    </form>
+  </div>
+  <script>
+    const app = document.querySelector("[data-app]")
+    const login = document.querySelector('[data-page="login"]')
+    function show(id) {
+      if (id === "login") { app.hidden = true; login.hidden = false; return }
+      app.hidden = false
+      login.hidden = true
+      document.querySelectorAll("[data-app] [data-page]").forEach((node) => { node.hidden = node.dataset.page !== id })
+      document.querySelectorAll(".side button").forEach((node) => node.classList.toggle("on", node.dataset.go === id))
+    }
+    document.addEventListener("click", (event) => {
+      const go = event.target.closest("[data-go]")
+      if (go) show(go.dataset.go)
+      const open = event.target.closest("[data-open]")
+      if (open) document.getElementById(open.dataset.open).hidden = false
+      if (event.target.closest("[data-close]") || event.target.classList.contains("mask")) {
+        const mask = event.target.closest(".mask")
+        if (mask && (event.target === mask || event.target.closest("[data-close]"))) mask.hidden = true
+      }
+    })
+    document.querySelector("[data-submit]").addEventListener("submit", (event) => { event.preventDefault(); show("profile") })
+  </script>
+</body>
+</html>
